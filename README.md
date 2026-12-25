@@ -1,18 +1,21 @@
-# Dressage Score Stability Explorer
+# Dressage Score Sensitivity Explorer
 
-Streamlit interface for the selected `Dressage_Drive_Sweep.ipynb` research model.
+Streamlit interface for the model-based evaluation of gaits impact on test score.
 
 ## Model
 
 - Numbered movements only; no collectives, judge panels, or deductions.
-- Movement marks are conditionally independent given gait quality and training.
-- Beta model: integrate the distribution of training and scoring noise at half-mark boundaries.
-- Manual model: apply an exponential tilt to user-supplied half-mark probability vectors.
-- Weighted score distributions come from exact discrete convolution; this is **not Monte Carlo**.
-- Solve for training adjustments using Brent's method to make the expected test scores equal.
+- Assumed scoring model for $j$th movement by horse $h$:  $Z_{hj} = z_0 + c_j(g-z_0) + r + t_h + t_{hj} + \varepsilon_j$ where $z_0$ is a base score, $c_j$ is 1 or 0 depending on whether the movement is considered a "brilliance" movement or not (i.e. gait quality is the base score), $g$ is the gait score for the horse, $r$ is the impact of the rider (assumed constant), $t_h$ is the base training quality for the horse and $t_{hj}$ is deviation from the base for the specific movement, and $\varepsilon_j$ is a small noise/error term.
+- Per horse per movement scores $S_{hj} = \frac{1}{2} round(2*clip(Z_{hj},0,10))$
+- Movement marks are assumed conditionally independent given gait quality and training.
+- Model parameters: $z_0$, $g$, $r$, and parameters associated with the models for the random variables (described below)
+- Random variables: $t_h$, $t_{hj}$, $\varepsilon_j$, described below
+- Beta distributions: 
+- Weighted score distributions come from exact discrete convolution; this is analytic, **not Monte Carlo**.
+- Solve for training adjustments using Brent's method [REF] to make the expected test scores equal.
 - This is an illustrative, unvalidated sensitivity model; it is not an official dressage scoring tool.
 
-The `Brilliance` classification and coefficients in `data/Dressage_Tests.xlsx` are explicit modeling choices. The input file's provenance, permitted redistribution and version should be checked before publishing.
+The `Brilliance` classification and coefficients in `data/Dressage_Tests.xlsx` are explicit modeling choices. The input file's provenance, permitted redistribution and version should be checked and updated as needed to align with current tests and judging practices.
 
 ## Launch locally
 
