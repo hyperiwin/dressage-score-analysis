@@ -1,4 +1,4 @@
-"""Dressage Score Stability Explorer — entrypoint for Streamlit Community Cloud."""
+"""Dressage Score Sensitivity Analysis"""
 import hashlib
 import json
 from io import BytesIO
@@ -12,7 +12,7 @@ import streamlit as st
 from dressage_model import DEFAULT_MANUAL_PMFS, run_analysis
 from dressage_plots import plot_distributions, plot_sweep, plot_training_offsets, plot_parity_by_test
 
-st.set_page_config(page_title="Dressage Score Stability Explorer", page_icon="🐎", layout="wide")
+st.set_page_config(page_title="Dressage Score Sensitivity", layout="wide")
 ROOT = Path(__file__).resolve().parent
 BOOK = ROOT / "data" / "Dressage_Tests.xlsx"
 MODEL_VERSION = "0.1.0"
@@ -74,22 +74,22 @@ def make_bundle(a: dict, plots: dict[str, bytes], parity=None) -> bytes:
             bundle.writestr(filename, data)
         bundle.writestr(
             "README.txt",
-            "Dressage Score Stability Explorer — reproducible scenario bundle\n"
+            "Dressage Score Sensitivity — reproducible scenario bundle\n"
             "This is an illustrative statistical model, not an official dressage score prediction.\n"
-            "Plots and CSVs cover numbered movements only: no collectives, deductions, or judge panels.\n"
+            "Plots and Reports cover numbered movements only: no collectives, deductions, or judge panels.\n"
             "Probabilities are computed by integration/convolution, not Monte Carlo sampling.\n"
             "scenario.json contains model settings, version and SHA-256 of input workbook.\n"
         )
     return output.getvalue()
 
 
-st.title("🐎 Dressage Score Stability Explorer")
+st.title("Dressage Score Sensitvity Analysis")
 st.write(
     "Explore how gait quality, training, and scoring assumptions change distributions "
-    "of dressage test results. Choose a test and run the analysis — no Python knowledge required."
+    "of dressage test results. Choose a test, set assumptions, and run the analysis."
 )
 st.caption(
-    "Experimental model • Independent movement scores • Numbered movements only • "
+    "Experimental model • Independent movement scores • Movements only • "
     "Excludes collectives, deductions and judge panels • Not a prediction of official results"
 )
 
