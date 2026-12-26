@@ -76,6 +76,49 @@ class TestHierarchicalModel(unittest.TestCase):
         self.assertNotAlmostEqual(alt.win_and_tie(6.,7.,.6)[0],self.model.win_and_tie(6.,7.,.6)[0],places=9)
         self.assertGreater(np.max(np.abs(alt.population_score_pmf(6.)-self.model.population_score_pmf(6.))),1e-4)
 
+    def test_population_quadrature_convergence(self):
+        # The former 25-node population integration introduced visible
+        # oscillations. 151-node quadrature should agree with 201 nodes.
+        for name in ['FEI Prix St Georges', 'FEI Grand Prix Special']:
+            model=HierarchicalScoreModel(name,ModelParameters())
+            approx=model.population_score_pmf(7.,order=151)
+            check=model.population_score_pmf(7.,order=201)
+            self.assertLess(np.abs(approx-check).sum()/2,1e-8)
+            self.assertAlmostEqual(approx.sum(),1.,places=10)
+
+    def test_plots_render_with_precise_probabilities(self):
+        from dressage_plots import plot_wins, plot_population, plot_thresholds
+        import pandas as pd
+        from dressage_model import MATCHUPS, wins_grid, win_crossing
+        wins=pd.DataFrame(wins_grid(self.model,d_max=1.5,d_step=.1))
+        crossings=pd.DataFrame([
+            dict(lower_gait=lo,higher_gait=hi,probability=chance,
+                 d=win_crossing(self.model,lo,hi,chance))
+            for lo,hi in MATCHUPS for chance in (.5,.9)
+        ])
+        fixed=pd.DataFrame([
+            dict(lower_gait=lo,higher_gait=hi,d=d,win=self.model.win_and_tie(lo,hi,d)[0])
+            for lo,hi in ((6.,7.),(6.,8.)) for d in (.5,1.0)
+        ])
+        png=plot_wins(wins,crossings,self.model.test,self.model.test_data['B'],fixed_points=fixed)
+        self.assertTrue(png.startswith(b'\x89PNG'))
+        p={g:self.model.population_score_pmf(g) for g in (6.,7.,8.)}
+        png2=plot_population(self.model.score_grid,p,self.model.test,self.model.test_data['B'])
+        self.assertTrue(png2.startswith(b'\x89PNG'))
+        from dressage_model import threshold_grid
+        threshold_png=plot_thresholds(pd.DataFrame(threshold_grid(self.model)),
+                                     self.model.test,self.model.test_data['B'])
+        self.assertTrue(threshold_png.startswith(b'\x89PNG'))
+
+    def test_fixed_training_advantage_reference_values(self):
+        # Direct evaluations, not interpolations from the displayed line grid.
+        expected = {(6.,7.,.5):.1477577993,
+                    (6.,7.,1.):.999999417,
+                    (6.,8.,.5):0.,
+                    (6.,8.,1.):.021321909}
+        for (lo,hi,d),value in expected.items():
+            self.assertAlmostEqual(self.model.win_and_tie(lo,hi,d)[0],value,delta=1e-4)
+
     def test_negative_r_and_movement_residual(self):
         self.assertEqual(self.model.params.r,-.14)
         self.assertAlmostEqual(self.model.pmf_movement(6.,0.,0).sum(),1.,places=12)
