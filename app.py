@@ -1,8 +1,8 @@
-"""Dressage Score Stability Explorer — Streamlit multipage entry point."""
+"""Dressage Score Explorer — Streamlit multipage entry point."""
 import streamlit as st
 
 st.set_page_config(
-    page_title="Dressage Score Stability Explorer",
+    page_title="Dressage Score Explorer",
     page_icon="🐎",
     layout="wide",
 )
