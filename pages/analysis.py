@@ -82,18 +82,18 @@ def downloadable_zip(result: dict) -> bytes:
     return bio.getvalue()
 
 
-st.title('Dressage score stability analysis')
-st.write('Explore how a horse’s natural movement quality and training can affect dressage scores '
-         'under a **hierarchical model** with separate horse-level and movement-level variation.')
-st.caption('Research sensitivity analysis · Numbered movements only · Not a prediction of official results')
+st.title('Model-based Dressage Score Analysis')
+st.write('Explore the relative impact of gait quality, training, and rider influence can affect dressage scores '
+         'under a **hierarchical model** for training distributions with separate population-level (horse) and individual (movement) variation.')
+st.caption('Research analysis · Numbered movements only · Not a prediction of official results')
 
 st.subheader('1 · Choose a test and assumptions')
-st.markdown('''Select a dressage test and adjust the assumptions below. All values are measured in **marks** unless noted otherwise.
+st.markdown('''Select a dressage test and adjust the assumptions on parameter values below. All values are measured in **marks** unless noted otherwise. "Marks" are fractional points from 0 to 10 used in scoring individual movements in dressage tests. Marks are not limited to half-points. Scores in the model will automatically be rounded to half-points for analysis.
 
-- **Common baseline (z₀):** reference mark before the contributions from gait, rider, and training.
-- **Gait sensitivity (λ):** how much one gait point adds to brilliance-sensitive movements before rounding.
-- **Rider contribution (r):** a uniform change to the expected mark; it can be negative.
-- **Maximum absolute training (x):** the bound on the horse's training effect and its combined movement training adjustment.
+- **Common baseline (z₀):** Reference score before the contributions from gait, rider, and training. Constant across all horses once selected. Must be in [0,10]. Default: 6
+- **Gait sensitivity (λ):** Fractional contribution of relative gait score g-z₀ added to brilliance-sensitive movements before rounding. Constant across all horses once selected --- represents "gait inflation" in scoring. Must be in [0,1]. Default 0.62
+- **Rider contribution (r):** Additive adjustment to the expected mark attributable to rider skill in the test. Constant across all horses once selected. Should be in [-1,1]. Default: -0.14
+- **Maximum absolute training (x):** Bound on the impact a horse's training and its combined movement training adjustment can have on the base score. Constant across all horses once selected, but impacts random variables in training distribution models. Since gait scores g=6,7,8 are evaluated, this is most useful when x<4. Default: 2.5
 
 For the equations and distribution assumptions, see **Model & parameters** in the left navigation.
 ''')
@@ -108,18 +108,18 @@ with st.form('run_hierarchical'):
         z0=st.number_input('Common baseline z₀ (marks)',min_value=0.,max_value=10.,value=6.,step=.1,
                            help='Reference mark before any gait sensitivity, rider or training contribution.')
         r=st.number_input('Rider contribution r (marks)',min_value=-3.,max_value=3.,value=-.14,step=.02,
-                          help='Uniform change applied to every movement; can be negative.')
+                          help='Uniform additive adjustment applied to every movement; can be negative.')
     with c2:
         lam=st.number_input('Gait sensitivity λ',min_value=0.,max_value=2.,value=.62,step=.02,
-                            help='Additional pre-rounding marks for each gait point on brilliance-sensitive movements.')
+                            help='Weighting on pre-rounding marks for gait quality vs. common baseline on brilliance-sensitive movements.')
         x=st.number_input('Maximum absolute training x (marks)',min_value=.5,max_value=5.,value=2.5,step=.25,
-                          help='Bounds horse training and combined horse-plus-movement training.')
+                          help='Bounds random variables drawn for individual horse training and conditional movement training score contributions.')
     with st.expander('Advanced parameters',expanded=False):
         st.caption('The statistical defaults are illustrative calibration assumptions.')
         c3,c4=st.columns(2)
         with c3:
             sigma_m=st.number_input('Movement residual SD σₘ (marks)',min_value=.01,max_value=2.,value=.25,step=.01,
-                                    help='Beta residual concentration; truncation can change the realized conditional SD.')
+                                    help='Beta residual concentration on conditional movement training; truncation can change the realized conditional SD.')
             d_max=st.slider('Maximum training advantage shown (marks)',
                             min_value=1.0,max_value=2.0,value=1.5,step=.1,
                             help='Upper bound of the training advantage d on the win-comparison x-axis.')
