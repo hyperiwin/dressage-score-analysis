@@ -1,0 +1,3467 @@
+{
+  "USEF Training 1": {
+    "name": "USEF Training 1",
+    "movements": [
+      {
+        "number": 1,
+        "name": "Entry halt from trot",
+        "weight": 1,
+        "brilliance": 1
+      },
+      {
+        "number": 2,
+        "name": "Trot circle left 20 m",
+        "weight": 2,
+        "brilliance": 1
+      },
+      {
+        "number": 3,
+        "name": "Left canter depart on circle",
+        "weight": 1,
+        "brilliance": 1
+      },
+      {
+        "number": 4,
+        "name": "Working canter left",
+        "weight": 1,
+        "brilliance": 1
+      },
+      {
+        "number": 5,
+        "name": "Return to trot",
+        "weight": 2,
+        "brilliance": 1
+      },
+      {
+        "number": 6,
+        "name": "Medium walk",
+        "weight": 2,
+        "brilliance": 1
+      },
+      {
+        "number": 7,
+        "name": "Free walk to medium walk",
+        "weight": 2,
+        "brilliance": 1
+      },
+      {
+        "number": 8,
+        "name": "Trot depart",
+        "weight": 1,
+        "brilliance": 1
+      },
+      {
+        "number": 9,
+        "name": "Trot circle right 20 m",
+        "weight": 2,
+        "brilliance": 1
+      },
+      {
+        "number": 10,
+        "name": "Right canter depart on circle",
+        "weight": 1,
+        "brilliance": 1
+      },
+      {
+        "number": 11,
+        "name": "Working canter right",
+        "weight": 1,
+        "brilliance": 1
+      },
+      {
+        "number": 12,
+        "name": "Return to trot",
+        "weight": 2,
+        "brilliance": 1
+      },
+      {
+        "number": 13,
+        "name": "Final halt",
+        "weight": 1,
+        "brilliance": 1
+      }
+    ],
+    "movement_count": 13,
+    "total_weight": 19,
+    "brilliance_weight": 19,
+    "B": 1.0
+  },
+  "USEF Training 2": {
+    "name": "USEF Training 2",
+    "movements": [
+      {
+        "number": 1,
+        "name": "Entry halt from trot",
+        "weight": 1,
+        "brilliance": 1
+      },
+      {
+        "number": 2,
+        "name": "Trot circle right 20 m",
+        "weight": 1,
+        "brilliance": 1
+      },
+      {
+        "number": 3,
+        "name": "Trot diagonal K–M",
+        "weight": 2,
+        "brilliance": 1
+      },
+      {
+        "number": 4,
+        "name": "Left canter depart",
+        "weight": 2,
+        "brilliance": 1
+      },
+      {
+        "number": 5,
+        "name": "Canter circle left 20 m",
+        "weight": 1,
+        "brilliance": 1
+      },
+      {
+        "number": 6,
+        "name": "Return to trot",
+        "weight": 1,
+        "brilliance": 1
+      },
+      {
+        "number": 7,
+        "name": "Stretch circle left in trot",
+        "weight": 1,
+        "brilliance": 1
+      },
+      {
+        "number": 8,
+        "name": "Medium walk and diagonal",
+        "weight": 2,
+        "brilliance": 1
+      },
+      {
+        "number": 9,
+        "name": "Free walk to medium walk",
+        "weight": 2,
+        "brilliance": 1
+      },
+      {
+        "number": 10,
+        "name": "Trot depart",
+        "weight": 1,
+        "brilliance": 1
+      },
+      {
+        "number": 11,
+        "name": "Trot circle left 20 m",
+        "weight": 1,
+        "brilliance": 1
+      },
+      {
+        "number": 12,
+        "name": "Trot diagonal F–H",
+        "weight": 2,
+        "brilliance": 1
+      },
+      {
+        "number": 13,
+        "name": "Right canter depart",
+        "weight": 2,
+        "brilliance": 1
+      },
+      {
+        "number": 14,
+        "name": "Canter circle right 20 m",
+        "weight": 1,
+        "brilliance": 1
+      },
+      {
+        "number": 15,
+        "name": "Return to trot",
+        "weight": 1,
+        "brilliance": 1
+      },
+      {
+        "number": 16,
+        "name": "Final halt",
+        "weight": 1,
+        "brilliance": 1
+      }
+    ],
+    "movement_count": 16,
+    "total_weight": 22,
+    "brilliance_weight": 22,
+    "B": 1.0
+  },
+  "USEF Training 3": {
+    "name": "USEF Training 3",
+    "movements": [
+      {
+        "number": 1,
+        "name": "Entry halt from trot",
+        "weight": 1,
+        "brilliance": 1
+      },
+      {
+        "number": 2,
+        "name": "Trot loop H–X–K",
+        "weight": 2,
+        "brilliance": 1
+      },
+      {
+        "number": 3,
+        "name": "Left canter depart",
+        "weight": 1,
+        "brilliance": 1
+      },
+      {
+        "number": 4,
+        "name": "Canter circle left 20 m",
+        "weight": 2,
+        "brilliance": 1
+      },
+      {
+        "number": 5,
+        "name": "Return to trot",
+        "weight": 1,
+        "brilliance": 1
+      },
+      {
+        "number": 6,
+        "name": "Medium walk",
+        "weight": 1,
+        "brilliance": 1
+      },
+      {
+        "number": 7,
+        "name": "Free walk to medium walk",
+        "weight": 2,
+        "brilliance": 1
+      },
+      {
+        "number": 8,
+        "name": "Trot depart",
+        "weight": 1,
+        "brilliance": 1
+      },
+      {
+        "number": 9,
+        "name": "Trot loop M–X–F",
+        "weight": 2,
+        "brilliance": 1
+      },
+      {
+        "number": 10,
+        "name": "Right canter depart",
+        "weight": 1,
+        "brilliance": 1
+      },
+      {
+        "number": 11,
+        "name": "Canter circle right 20 m",
+        "weight": 2,
+        "brilliance": 1
+      },
+      {
+        "number": 12,
+        "name": "Return to trot",
+        "weight": 1,
+        "brilliance": 1
+      },
+      {
+        "number": 13,
+        "name": "Stretch circle right in trot",
+        "weight": 2,
+        "brilliance": 1
+      },
+      {
+        "number": 14,
+        "name": "Final halt",
+        "weight": 1,
+        "brilliance": 1
+      }
+    ],
+    "movement_count": 14,
+    "total_weight": 20,
+    "brilliance_weight": 20,
+    "B": 1.0
+  },
+  "USEF First 1": {
+    "name": "USEF First 1",
+    "movements": [
+      {
+        "number": 1,
+        "name": "Entry halt from trot",
+        "weight": 1,
+        "brilliance": 1
+      },
+      {
+        "number": 2,
+        "name": "Trot half circle left 10 m and return",
+        "weight": 1,
+        "brilliance": 1
+      },
+      {
+        "number": 3,
+        "name": "Trot half circle right 10 m and return",
+        "weight": 1,
+        "brilliance": 1
+      },
+      {
+        "number": 4,
+        "name": "Trot lengthening",
+        "weight": 1,
+        "brilliance": 1
+      },
+      {
+        "number": 5,
+        "name": "Medium walk",
+        "weight": 2,
+        "brilliance": 1
+      },
+      {
+        "number": 6,
+        "name": "Free walk to medium walk",
+        "weight": 2,
+        "brilliance": 1
+      },
+      {
+        "number": 7,
+        "name": "Trot then left canter depart",
+        "weight": 2,
+        "brilliance": 1
+      },
+      {
+        "number": 8,
+        "name": "Canter circle left 15 m",
+        "weight": 1,
+        "brilliance": 1
+      },
+      {
+        "number": 9,
+        "name": "Return to trot",
+        "weight": 2,
+        "brilliance": 1
+      },
+      {
+        "number": 10,
+        "name": "Right canter depart",
+        "weight": 1,
+        "brilliance": 1
+      },
+      {
+        "number": 11,
+        "name": "Canter circle right 15 m",
+        "weight": 1,
+        "brilliance": 1
+      },
+      {
+        "number": 12,
+        "name": "Return to trot",
+        "weight": 1,
+        "brilliance": 1
+      },
+      {
+        "number": 13,
+        "name": "Trot lengthening",
+        "weight": 1,
+        "brilliance": 1
+      },
+      {
+        "number": 14,
+        "name": "Stretch circle left in trot",
+        "weight": 2,
+        "brilliance": 1
+      },
+      {
+        "number": 15,
+        "name": "Left half circle and final halt",
+        "weight": 1,
+        "brilliance": 1
+      }
+    ],
+    "movement_count": 15,
+    "total_weight": 20,
+    "brilliance_weight": 20,
+    "B": 1.0
+  },
+  "USEF First 2": {
+    "name": "USEF First 2",
+    "movements": [
+      {
+        "number": 1,
+        "name": "Entry halt from trot",
+        "weight": 1,
+        "brilliance": 1
+      },
+      {
+        "number": 2,
+        "name": "Trot lengthening",
+        "weight": 1,
+        "brilliance": 1
+      },
+      {
+        "number": 3,
+        "name": "Leg yield right",
+        "weight": 2,
+        "brilliance": 1
+      },
+      {
+        "number": 4,
+        "name": "Trot lengthening",
+        "weight": 1,
+        "brilliance": 1
+      },
+      {
+        "number": 5,
+        "name": "Leg yield left",
+        "weight": 2,
+        "brilliance": 1
+      },
+      {
+        "number": 6,
+        "name": "Medium walk",
+        "weight": 2,
+        "brilliance": 1
+      },
+      {
+        "number": 7,
+        "name": "Free walk to medium walk",
+        "weight": 2,
+        "brilliance": 1
+      },
+      {
+        "number": 8,
+        "name": "Trot then left canter depart",
+        "weight": 2,
+        "brilliance": 1
+      },
+      {
+        "number": 9,
+        "name": "Canter circle left 15 m",
+        "weight": 1,
+        "brilliance": 1
+      },
+      {
+        "number": 10,
+        "name": "Canter lengthening left",
+        "weight": 2,
+        "brilliance": 1
+      },
+      {
+        "number": 11,
+        "name": "Rebalance to working canter",
+        "weight": 1,
+        "brilliance": 1
+      },
+      {
+        "number": 12,
+        "name": "Return to trot",
+        "weight": 1,
+        "brilliance": 1
+      },
+      {
+        "number": 13,
+        "name": "Right canter depart",
+        "weight": 1,
+        "brilliance": 1
+      },
+      {
+        "number": 14,
+        "name": "Canter circle right 15 m",
+        "weight": 1,
+        "brilliance": 1
+      },
+      {
+        "number": 15,
+        "name": "Canter lengthening right",
+        "weight": 2,
+        "brilliance": 1
+      },
+      {
+        "number": 16,
+        "name": "Rebalance to working canter",
+        "weight": 1,
+        "brilliance": 1
+      },
+      {
+        "number": 17,
+        "name": "Return to trot",
+        "weight": 1,
+        "brilliance": 1
+      },
+      {
+        "number": 18,
+        "name": "Stretch circle right in trot",
+        "weight": 2,
+        "brilliance": 1
+      },
+      {
+        "number": 19,
+        "name": "Final halt",
+        "weight": 1,
+        "brilliance": 1
+      }
+    ],
+    "movement_count": 19,
+    "total_weight": 27,
+    "brilliance_weight": 27,
+    "B": 1.0
+  },
+  "USEF First 3": {
+    "name": "USEF First 3",
+    "movements": [
+      {
+        "number": 1,
+        "name": "Entry halt from trot",
+        "weight": 1,
+        "brilliance": 1
+      },
+      {
+        "number": 2,
+        "name": "Trot lengthening",
+        "weight": 1,
+        "brilliance": 1
+      },
+      {
+        "number": 3,
+        "name": "Leg yield right",
+        "weight": 2,
+        "brilliance": 1
+      },
+      {
+        "number": 4,
+        "name": "Trot circle left 10 m",
+        "weight": 1,
+        "brilliance": 1
+      },
+      {
+        "number": 5,
+        "name": "Trot lengthening",
+        "weight": 1,
+        "brilliance": 1
+      },
+      {
+        "number": 6,
+        "name": "Leg yield left",
+        "weight": 2,
+        "brilliance": 1
+      },
+      {
+        "number": 7,
+        "name": "Trot circle right 10 m",
+        "weight": 1,
+        "brilliance": 1
+      },
+      {
+        "number": 8,
+        "name": "Medium walk",
+        "weight": 2,
+        "brilliance": 1
+      },
+      {
+        "number": 9,
+        "name": "Free walk to medium walk",
+        "weight": 2,
+        "brilliance": 1
+      },
+      {
+        "number": 10,
+        "name": "Trot then right canter depart",
+        "weight": 1,
+        "brilliance": 1
+      },
+      {
+        "number": 11,
+        "name": "Canter loop on right lead",
+        "weight": 1,
+        "brilliance": 1
+      },
+      {
+        "number": 12,
+        "name": "Canter lengthening right",
+        "weight": 1,
+        "brilliance": 1
+      },
+      {
+        "number": 13,
+        "name": "Change through trot",
+        "weight": 2,
+        "brilliance": 1
+      },
+      {
+        "number": 14,
+        "name": "Canter loop on left lead",
+        "weight": 2,
+        "brilliance": 1
+      },
+      {
+        "number": 15,
+        "name": "Canter lengthening left",
+        "weight": 1,
+        "brilliance": 1
+      },
+      {
+        "number": 16,
+        "name": "Return to trot",
+        "weight": 1,
+        "brilliance": 1
+      },
+      {
+        "number": 17,
+        "name": "Stretch circle left in trot",
+        "weight": 1,
+        "brilliance": 1
+      },
+      {
+        "number": 18,
+        "name": "Final halt",
+        "weight": 1,
+        "brilliance": 1
+      }
+    ],
+    "movement_count": 18,
+    "total_weight": 24,
+    "brilliance_weight": 24,
+    "B": 1.0
+  },
+  "USEF Second 1": {
+    "name": "USEF Second 1",
+    "movements": [
+      {
+        "number": 1,
+        "name": "Entry halt from trot",
+        "weight": 1,
+        "brilliance": 1
+      },
+      {
+        "number": 2,
+        "name": "Medium trot",
+        "weight": 1,
+        "brilliance": 1
+      },
+      {
+        "number": 3,
+        "name": "Trot transitions",
+        "weight": 1,
+        "brilliance": 1
+      },
+      {
+        "number": 4,
+        "name": "Shoulder-in right",
+        "weight": 2,
+        "brilliance": 1
+      },
+      {
+        "number": 5,
+        "name": "Shoulder-in left",
+        "weight": 2,
+        "brilliance": 1
+      },
+      {
+        "number": 6,
+        "name": "Halt and rein-back into walk",
+        "weight": 2,
+        "brilliance": 0
+      },
+      {
+        "number": 7,
+        "name": "Medium walk",
+        "weight": 2,
+        "brilliance": 1
+      },
+      {
+        "number": 8,
+        "name": "Free walk to medium walk",
+        "weight": 2,
+        "brilliance": 1
+      },
+      {
+        "number": 9,
+        "name": "Right canter depart",
+        "weight": 1,
+        "brilliance": 1
+      },
+      {
+        "number": 10,
+        "name": "Medium canter right",
+        "weight": 1,
+        "brilliance": 1
+      },
+      {
+        "number": 11,
+        "name": "Canter circle right 10 m",
+        "weight": 1,
+        "brilliance": 1
+      },
+      {
+        "number": 12,
+        "name": "Counter-canter on right lead",
+        "weight": 2,
+        "brilliance": 1
+      },
+      {
+        "number": 13,
+        "name": "Trot then medium walk",
+        "weight": 1,
+        "brilliance": 1
+      },
+      {
+        "number": 14,
+        "name": "Left canter depart",
+        "weight": 1,
+        "brilliance": 1
+      },
+      {
+        "number": 15,
+        "name": "Medium canter left",
+        "weight": 1,
+        "brilliance": 1
+      },
+      {
+        "number": 16,
+        "name": "Canter circle left 10 m",
+        "weight": 1,
+        "brilliance": 1
+      },
+      {
+        "number": 17,
+        "name": "Counter-canter on left lead",
+        "weight": 2,
+        "brilliance": 1
+      },
+      {
+        "number": 18,
+        "name": "Return to trot",
+        "weight": 1,
+        "brilliance": 1
+      },
+      {
+        "number": 19,
+        "name": "Medium trot",
+        "weight": 1,
+        "brilliance": 1
+      },
+      {
+        "number": 20,
+        "name": "Trot transitions",
+        "weight": 1,
+        "brilliance": 1
+      },
+      {
+        "number": 21,
+        "name": "Half circle and final halt",
+        "weight": 1,
+        "brilliance": 1
+      }
+    ],
+    "movement_count": 21,
+    "total_weight": 28,
+    "brilliance_weight": 26,
+    "B": 0.9285714285714286
+  },
+  "USEF Second 2": {
+    "name": "USEF Second 2",
+    "movements": [
+      {
+        "number": 1,
+        "name": "Entry halt from trot",
+        "weight": 1,
+        "brilliance": 1
+      },
+      {
+        "number": 2,
+        "name": "Medium trot",
+        "weight": 1,
+        "brilliance": 1
+      },
+      {
+        "number": 3,
+        "name": "Trot transitions",
+        "weight": 1,
+        "brilliance": 1
+      },
+      {
+        "number": 4,
+        "name": "Shoulder-in left",
+        "weight": 1,
+        "brilliance": 1
+      },
+      {
+        "number": 5,
+        "name": "Paired half circles in trot",
+        "weight": 1,
+        "brilliance": 1
+      },
+      {
+        "number": 6,
+        "name": "Shoulder-in right",
+        "weight": 1,
+        "brilliance": 1
+      },
+      {
+        "number": 7,
+        "name": "Medium trot",
+        "weight": 1,
+        "brilliance": 1
+      },
+      {
+        "number": 8,
+        "name": "Trot transitions",
+        "weight": 1,
+        "brilliance": 1
+      },
+      {
+        "number": 9,
+        "name": "Travers right",
+        "weight": 2,
+        "brilliance": 1
+      },
+      {
+        "number": 10,
+        "name": "Paired half circles in trot",
+        "weight": 1,
+        "brilliance": 1
+      },
+      {
+        "number": 11,
+        "name": "Travers left",
+        "weight": 2,
+        "brilliance": 1
+      },
+      {
+        "number": 12,
+        "name": "Turn on haunches left",
+        "weight": 1,
+        "brilliance": 0
+      },
+      {
+        "number": 13,
+        "name": "Turn on haunches right",
+        "weight": 1,
+        "brilliance": 0
+      },
+      {
+        "number": 14,
+        "name": "Medium walk quality",
+        "weight": 2,
+        "brilliance": 1
+      },
+      {
+        "number": 15,
+        "name": "Free walk to medium walk",
+        "weight": 2,
+        "brilliance": 1
+      },
+      {
+        "number": 16,
+        "name": "Left canter depart",
+        "weight": 1,
+        "brilliance": 1
+      },
+      {
+        "number": 17,
+        "name": "Medium canter left",
+        "weight": 1,
+        "brilliance": 1
+      },
+      {
+        "number": 18,
+        "name": "Canter transitions",
+        "weight": 1,
+        "brilliance": 1
+      },
+      {
+        "number": 19,
+        "name": "Serpentine first simple change",
+        "weight": 2,
+        "brilliance": 1
+      },
+      {
+        "number": 20,
+        "name": "Serpentine second simple change",
+        "weight": 2,
+        "brilliance": 1
+      },
+      {
+        "number": 21,
+        "name": "Serpentine quality",
+        "weight": 1,
+        "brilliance": 1
+      },
+      {
+        "number": 22,
+        "name": "Counter-canter on left lead",
+        "weight": 1,
+        "brilliance": 1
+      },
+      {
+        "number": 23,
+        "name": "Walk then right canter depart",
+        "weight": 1,
+        "brilliance": 1
+      },
+      {
+        "number": 24,
+        "name": "Medium canter right",
+        "weight": 1,
+        "brilliance": 1
+      },
+      {
+        "number": 25,
+        "name": "Canter transitions",
+        "weight": 1,
+        "brilliance": 1
+      },
+      {
+        "number": 26,
+        "name": "Counter-canter on right lead",
+        "weight": 1,
+        "brilliance": 1
+      },
+      {
+        "number": 27,
+        "name": "Return to trot",
+        "weight": 1,
+        "brilliance": 1
+      },
+      {
+        "number": 28,
+        "name": "Final halt",
+        "weight": 1,
+        "brilliance": 1
+      }
+    ],
+    "movement_count": 28,
+    "total_weight": 34,
+    "brilliance_weight": 32,
+    "B": 0.9411764705882353
+  },
+  "USEF Second 3": {
+    "name": "USEF Second 3",
+    "movements": [
+      {
+        "number": 1,
+        "name": "Entry halt from trot",
+        "weight": 1,
+        "brilliance": 1
+      },
+      {
+        "number": 2,
+        "name": "Medium trot",
+        "weight": 1,
+        "brilliance": 1
+      },
+      {
+        "number": 3,
+        "name": "Trot transitions",
+        "weight": 1,
+        "brilliance": 1
+      },
+      {
+        "number": 4,
+        "name": "Shoulder-in right",
+        "weight": 1,
+        "brilliance": 1
+      },
+      {
+        "number": 5,
+        "name": "Trot circle right 10 m",
+        "weight": 1,
+        "brilliance": 1
+      },
+      {
+        "number": 6,
+        "name": "Travers right",
+        "weight": 1,
+        "brilliance": 1
+      },
+      {
+        "number": 7,
+        "name": "Medium trot",
+        "weight": 1,
+        "brilliance": 1
+      },
+      {
+        "number": 8,
+        "name": "Trot transitions",
+        "weight": 1,
+        "brilliance": 1
+      },
+      {
+        "number": 9,
+        "name": "Shoulder-in left",
+        "weight": 1,
+        "brilliance": 1
+      },
+      {
+        "number": 10,
+        "name": "Trot circle left 10 m",
+        "weight": 1,
+        "brilliance": 1
+      },
+      {
+        "number": 11,
+        "name": "Travers left",
+        "weight": 1,
+        "brilliance": 1
+      },
+      {
+        "number": 12,
+        "name": "Halt and rein-back into walk",
+        "weight": 2,
+        "brilliance": 0
+      },
+      {
+        "number": 13,
+        "name": "Turn on haunches left",
+        "weight": 2,
+        "brilliance": 0
+      },
+      {
+        "number": 14,
+        "name": "Turn on haunches right",
+        "weight": 2,
+        "brilliance": 0
+      },
+      {
+        "number": 15,
+        "name": "Medium walk quality",
+        "weight": 1,
+        "brilliance": 1
+      },
+      {
+        "number": 16,
+        "name": "Free walk to medium walk",
+        "weight": 2,
+        "brilliance": 1
+      },
+      {
+        "number": 17,
+        "name": "Left canter depart",
+        "weight": 1,
+        "brilliance": 1
+      },
+      {
+        "number": 18,
+        "name": "Medium canter left",
+        "weight": 1,
+        "brilliance": 1
+      },
+      {
+        "number": 19,
+        "name": "Canter transitions",
+        "weight": 1,
+        "brilliance": 1
+      },
+      {
+        "number": 20,
+        "name": "Half circle to counter-canter on left lead",
+        "weight": 1,
+        "brilliance": 1
+      },
+      {
+        "number": 21,
+        "name": "Counter-canter half circle on left lead",
+        "weight": 1,
+        "brilliance": 1
+      },
+      {
+        "number": 22,
+        "name": "Simple change to right lead",
+        "weight": 2,
+        "brilliance": 1
+      },
+      {
+        "number": 23,
+        "name": "Medium canter right",
+        "weight": 1,
+        "brilliance": 1
+      },
+      {
+        "number": 24,
+        "name": "Canter transitions",
+        "weight": 1,
+        "brilliance": 1
+      },
+      {
+        "number": 25,
+        "name": "Half circle to counter-canter on right lead",
+        "weight": 1,
+        "brilliance": 1
+      },
+      {
+        "number": 26,
+        "name": "Counter-canter half circle on right lead",
+        "weight": 1,
+        "brilliance": 1
+      },
+      {
+        "number": 27,
+        "name": "Simple change to left lead",
+        "weight": 2,
+        "brilliance": 1
+      },
+      {
+        "number": 28,
+        "name": "Centerline trot and final halt",
+        "weight": 1,
+        "brilliance": 1
+      }
+    ],
+    "movement_count": 28,
+    "total_weight": 34,
+    "brilliance_weight": 28,
+    "B": 0.8235294117647058
+  },
+  "USEF Third 1": {
+    "name": "USEF Third 1",
+    "movements": [
+      {
+        "number": 1,
+        "name": "Entry halt from trot",
+        "weight": 1,
+        "brilliance": 1
+      },
+      {
+        "number": 2,
+        "name": "Shoulder-in left",
+        "weight": 1,
+        "brilliance": 1
+      },
+      {
+        "number": 3,
+        "name": "Half circle and trot half-pass left",
+        "weight": 2,
+        "brilliance": 1
+      },
+      {
+        "number": 4,
+        "name": "Shoulder-in right",
+        "weight": 1,
+        "brilliance": 1
+      },
+      {
+        "number": 5,
+        "name": "Half circle and trot half-pass right",
+        "weight": 2,
+        "brilliance": 1
+      },
+      {
+        "number": 6,
+        "name": "Medium trot",
+        "weight": 1,
+        "brilliance": 1
+      },
+      {
+        "number": 7,
+        "name": "Halt and rein-back into walk",
+        "weight": 2,
+        "brilliance": 0
+      },
+      {
+        "number": 8,
+        "name": "Extended walk",
+        "weight": 2,
+        "brilliance": 1
+      },
+      {
+        "number": 9,
+        "name": "Turn on haunches left",
+        "weight": 1,
+        "brilliance": 0
+      },
+      {
+        "number": 10,
+        "name": "Turn on haunches right",
+        "weight": 1,
+        "brilliance": 0
+      },
+      {
+        "number": 11,
+        "name": "Medium walk quality",
+        "weight": 2,
+        "brilliance": 1
+      },
+      {
+        "number": 12,
+        "name": "Right canter depart",
+        "weight": 1,
+        "brilliance": 1
+      },
+      {
+        "number": 13,
+        "name": "Medium canter right",
+        "weight": 1,
+        "brilliance": 1
+      },
+      {
+        "number": 14,
+        "name": "Canter circle right 10 m",
+        "weight": 1,
+        "brilliance": 1
+      },
+      {
+        "number": 15,
+        "name": "Flying change to left",
+        "weight": 2,
+        "brilliance": 1
+      },
+      {
+        "number": 16,
+        "name": "Extended canter",
+        "weight": 1,
+        "brilliance": 1
+      },
+      {
+        "number": 17,
+        "name": "Canter transitions",
+        "weight": 1,
+        "brilliance": 1
+      },
+      {
+        "number": 18,
+        "name": "Canter circle left 10 m",
+        "weight": 1,
+        "brilliance": 1
+      },
+      {
+        "number": 19,
+        "name": "Flying change to right",
+        "weight": 2,
+        "brilliance": 1
+      },
+      {
+        "number": 20,
+        "name": "Return to trot",
+        "weight": 1,
+        "brilliance": 1
+      },
+      {
+        "number": 21,
+        "name": "Extended trot",
+        "weight": 1,
+        "brilliance": 1
+      },
+      {
+        "number": 22,
+        "name": "Trot transitions",
+        "weight": 1,
+        "brilliance": 1
+      },
+      {
+        "number": 23,
+        "name": "Final halt",
+        "weight": 1,
+        "brilliance": 1
+      }
+    ],
+    "movement_count": 23,
+    "total_weight": 30,
+    "brilliance_weight": 26,
+    "B": 0.8666666666666667
+  },
+  "USEF Third 2": {
+    "name": "USEF Third 2",
+    "movements": [
+      {
+        "number": 1,
+        "name": "Entry halt from trot",
+        "weight": 1,
+        "brilliance": 1
+      },
+      {
+        "number": 2,
+        "name": "Medium trot",
+        "weight": 1,
+        "brilliance": 1
+      },
+      {
+        "number": 3,
+        "name": "Shoulder-in left",
+        "weight": 1,
+        "brilliance": 1
+      },
+      {
+        "number": 4,
+        "name": "Renvers right",
+        "weight": 2,
+        "brilliance": 1
+      },
+      {
+        "number": 5,
+        "name": "Extended trot",
+        "weight": 1,
+        "brilliance": 1
+      },
+      {
+        "number": 6,
+        "name": "Trot transitions",
+        "weight": 2,
+        "brilliance": 1
+      },
+      {
+        "number": 7,
+        "name": "Shoulder-in right",
+        "weight": 1,
+        "brilliance": 1
+      },
+      {
+        "number": 8,
+        "name": "Renvers left",
+        "weight": 2,
+        "brilliance": 1
+      },
+      {
+        "number": 9,
+        "name": "Turn on haunches right",
+        "weight": 1,
+        "brilliance": 0
+      },
+      {
+        "number": 10,
+        "name": "Turn on haunches left",
+        "weight": 1,
+        "brilliance": 0
+      },
+      {
+        "number": 11,
+        "name": "Medium walk quality",
+        "weight": 2,
+        "brilliance": 1
+      },
+      {
+        "number": 12,
+        "name": "Extended walk",
+        "weight": 2,
+        "brilliance": 1
+      },
+      {
+        "number": 13,
+        "name": "Right canter depart",
+        "weight": 1,
+        "brilliance": 1
+      },
+      {
+        "number": 14,
+        "name": "Canter half-pass right",
+        "weight": 1,
+        "brilliance": 1
+      },
+      {
+        "number": 15,
+        "name": "Flying change to left",
+        "weight": 2,
+        "brilliance": 1
+      },
+      {
+        "number": 16,
+        "name": "Medium canter",
+        "weight": 1,
+        "brilliance": 1
+      },
+      {
+        "number": 17,
+        "name": "Canter half-pass left",
+        "weight": 1,
+        "brilliance": 1
+      },
+      {
+        "number": 18,
+        "name": "Flying change to right",
+        "weight": 2,
+        "brilliance": 1
+      },
+      {
+        "number": 19,
+        "name": "Right canter circle with rein release",
+        "weight": 2,
+        "brilliance": 1
+      },
+      {
+        "number": 20,
+        "name": "Extended canter",
+        "weight": 2,
+        "brilliance": 1
+      },
+      {
+        "number": 21,
+        "name": "Canter transitions",
+        "weight": 1,
+        "brilliance": 1
+      },
+      {
+        "number": 22,
+        "name": "Centerline trot and final halt",
+        "weight": 1,
+        "brilliance": 1
+      }
+    ],
+    "movement_count": 22,
+    "total_weight": 31,
+    "brilliance_weight": 29,
+    "B": 0.9354838709677419
+  },
+  "USEF Third 3": {
+    "name": "USEF Third 3",
+    "movements": [
+      {
+        "number": 1,
+        "name": "Entry halt from trot",
+        "weight": 1,
+        "brilliance": 1
+      },
+      {
+        "number": 2,
+        "name": "Medium trot",
+        "weight": 1,
+        "brilliance": 1
+      },
+      {
+        "number": 3,
+        "name": "Shoulder-in right",
+        "weight": 1,
+        "brilliance": 1
+      },
+      {
+        "number": 4,
+        "name": "Paired half circles in trot",
+        "weight": 1,
+        "brilliance": 1
+      },
+      {
+        "number": 5,
+        "name": "Trot half-pass left",
+        "weight": 2,
+        "brilliance": 1
+      },
+      {
+        "number": 6,
+        "name": "Extended trot",
+        "weight": 1,
+        "brilliance": 1
+      },
+      {
+        "number": 7,
+        "name": "Trot transitions",
+        "weight": 1,
+        "brilliance": 1
+      },
+      {
+        "number": 8,
+        "name": "Halt and rein-back into trot",
+        "weight": 2,
+        "brilliance": 0
+      },
+      {
+        "number": 9,
+        "name": "Shoulder-in left",
+        "weight": 1,
+        "brilliance": 1
+      },
+      {
+        "number": 10,
+        "name": "Paired half circles in trot",
+        "weight": 1,
+        "brilliance": 1
+      },
+      {
+        "number": 11,
+        "name": "Trot half-pass right",
+        "weight": 2,
+        "brilliance": 1
+      },
+      {
+        "number": 12,
+        "name": "Turn on haunches left",
+        "weight": 1,
+        "brilliance": 0
+      },
+      {
+        "number": 13,
+        "name": "Turn on haunches right",
+        "weight": 1,
+        "brilliance": 0
+      },
+      {
+        "number": 14,
+        "name": "Medium walk quality",
+        "weight": 2,
+        "brilliance": 1
+      },
+      {
+        "number": 15,
+        "name": "Extended walk",
+        "weight": 2,
+        "brilliance": 1
+      },
+      {
+        "number": 16,
+        "name": "Left canter depart",
+        "weight": 1,
+        "brilliance": 1
+      },
+      {
+        "number": 17,
+        "name": "Canter half-pass left",
+        "weight": 2,
+        "brilliance": 1
+      },
+      {
+        "number": 18,
+        "name": "Left half circle and flying change",
+        "weight": 2,
+        "brilliance": 1
+      },
+      {
+        "number": 19,
+        "name": "Canter half-pass right",
+        "weight": 2,
+        "brilliance": 1
+      },
+      {
+        "number": 20,
+        "name": "Right half circle and flying change",
+        "weight": 2,
+        "brilliance": 1
+      },
+      {
+        "number": 21,
+        "name": "Extended canter",
+        "weight": 1,
+        "brilliance": 1
+      },
+      {
+        "number": 22,
+        "name": "Canter transitions",
+        "weight": 1,
+        "brilliance": 1
+      },
+      {
+        "number": 23,
+        "name": "Return to trot",
+        "weight": 1,
+        "brilliance": 1
+      },
+      {
+        "number": 24,
+        "name": "Final halt",
+        "weight": 1,
+        "brilliance": 1
+      }
+    ],
+    "movement_count": 24,
+    "total_weight": 33,
+    "brilliance_weight": 29,
+    "B": 0.8787878787878788
+  },
+  "USEF Fourth 1": {
+    "name": "USEF Fourth 1",
+    "movements": [
+      {
+        "number": 1,
+        "name": "Entry halt from canter",
+        "weight": 1,
+        "brilliance": 1
+      },
+      {
+        "number": 2,
+        "name": "Medium trot with collected steps",
+        "weight": 2,
+        "brilliance": 1
+      },
+      {
+        "number": 3,
+        "name": "Trot half-pass right",
+        "weight": 2,
+        "brilliance": 1
+      },
+      {
+        "number": 4,
+        "name": "Trot half-pass left",
+        "weight": 2,
+        "brilliance": 1
+      },
+      {
+        "number": 5,
+        "name": "Extended trot",
+        "weight": 1,
+        "brilliance": 1
+      },
+      {
+        "number": 6,
+        "name": "Trot transitions",
+        "weight": 1,
+        "brilliance": 1
+      },
+      {
+        "number": 7,
+        "name": "Shoulder-in left",
+        "weight": 1,
+        "brilliance": 1
+      },
+      {
+        "number": 8,
+        "name": "Shoulder-in right",
+        "weight": 1,
+        "brilliance": 1
+      },
+      {
+        "number": 9,
+        "name": "Walk half pirouette right",
+        "weight": 1,
+        "brilliance": 0
+      },
+      {
+        "number": 10,
+        "name": "Walk half pirouette left",
+        "weight": 1,
+        "brilliance": 0
+      },
+      {
+        "number": 11,
+        "name": "Collected walk quality",
+        "weight": 2,
+        "brilliance": 1
+      },
+      {
+        "number": 12,
+        "name": "Extended walk",
+        "weight": 2,
+        "brilliance": 1
+      },
+      {
+        "number": 13,
+        "name": "Right canter depart",
+        "weight": 1,
+        "brilliance": 1
+      },
+      {
+        "number": 14,
+        "name": "Canter half-pass right",
+        "weight": 1,
+        "brilliance": 1
+      },
+      {
+        "number": 15,
+        "name": "Counter-canter and flying change",
+        "weight": 1,
+        "brilliance": 1
+      },
+      {
+        "number": 16,
+        "name": "Left circle with increased collection",
+        "weight": 2,
+        "brilliance": 1
+      },
+      {
+        "number": 17,
+        "name": "Medium canter",
+        "weight": 1,
+        "brilliance": 1
+      },
+      {
+        "number": 18,
+        "name": "Canter half-pass left",
+        "weight": 1,
+        "brilliance": 1
+      },
+      {
+        "number": 19,
+        "name": "Counter-canter and flying change",
+        "weight": 1,
+        "brilliance": 1
+      },
+      {
+        "number": 20,
+        "name": "Extended canter",
+        "weight": 1,
+        "brilliance": 1
+      },
+      {
+        "number": 21,
+        "name": "Canter transitions",
+        "weight": 1,
+        "brilliance": 1
+      },
+      {
+        "number": 22,
+        "name": "Three single flying changes",
+        "weight": 2,
+        "brilliance": 1
+      },
+      {
+        "number": 23,
+        "name": "Return to trot",
+        "weight": 1,
+        "brilliance": 1
+      },
+      {
+        "number": 24,
+        "name": "Final halt",
+        "weight": 1,
+        "brilliance": 1
+      }
+    ],
+    "movement_count": 24,
+    "total_weight": 31,
+    "brilliance_weight": 29,
+    "B": 0.9354838709677419
+  },
+  "USEF Fourth 2": {
+    "name": "USEF Fourth 2",
+    "movements": [
+      {
+        "number": 1,
+        "name": "Entry halt from canter",
+        "weight": 1,
+        "brilliance": 1
+      },
+      {
+        "number": 2,
+        "name": "Shoulder-in right",
+        "weight": 1,
+        "brilliance": 1
+      },
+      {
+        "number": 3,
+        "name": "Medium trot",
+        "weight": 1,
+        "brilliance": 1
+      },
+      {
+        "number": 4,
+        "name": "Trot half-pass left",
+        "weight": 1,
+        "brilliance": 1
+      },
+      {
+        "number": 5,
+        "name": "Trot half-pass right",
+        "weight": 1,
+        "brilliance": 1
+      },
+      {
+        "number": 6,
+        "name": "Shoulder-in left",
+        "weight": 1,
+        "brilliance": 1
+      },
+      {
+        "number": 7,
+        "name": "Medium trot",
+        "weight": 1,
+        "brilliance": 1
+      },
+      {
+        "number": 8,
+        "name": "Extended walk",
+        "weight": 2,
+        "brilliance": 1
+      },
+      {
+        "number": 9,
+        "name": "Walk half pirouette left",
+        "weight": 2,
+        "brilliance": 0
+      },
+      {
+        "number": 10,
+        "name": "Walk half pirouette right",
+        "weight": 2,
+        "brilliance": 0
+      },
+      {
+        "number": 11,
+        "name": "Collected walk quality",
+        "weight": 1,
+        "brilliance": 1
+      },
+      {
+        "number": 12,
+        "name": "Right canter depart",
+        "weight": 1,
+        "brilliance": 1
+      },
+      {
+        "number": 13,
+        "name": "Medium canter",
+        "weight": 1,
+        "brilliance": 1
+      },
+      {
+        "number": 14,
+        "name": "Canter half-pass right",
+        "weight": 2,
+        "brilliance": 1
+      },
+      {
+        "number": 15,
+        "name": "Flying change",
+        "weight": 1,
+        "brilliance": 1
+      },
+      {
+        "number": 16,
+        "name": "Canter half-pass left",
+        "weight": 2,
+        "brilliance": 1
+      },
+      {
+        "number": 17,
+        "name": "Extended canter and flying change",
+        "weight": 1,
+        "brilliance": 1
+      },
+      {
+        "number": 18,
+        "name": "Working canter pirouette right",
+        "weight": 2,
+        "brilliance": 1
+      },
+      {
+        "number": 19,
+        "name": "Three four-tempis",
+        "weight": 2,
+        "brilliance": 1
+      },
+      {
+        "number": 20,
+        "name": "Working canter pirouette left",
+        "weight": 2,
+        "brilliance": 1
+      },
+      {
+        "number": 21,
+        "name": "Return to trot",
+        "weight": 1,
+        "brilliance": 1
+      },
+      {
+        "number": 22,
+        "name": "Extended trot",
+        "weight": 1,
+        "brilliance": 1
+      },
+      {
+        "number": 23,
+        "name": "Final halt",
+        "weight": 1,
+        "brilliance": 1
+      }
+    ],
+    "movement_count": 23,
+    "total_weight": 31,
+    "brilliance_weight": 27,
+    "B": 0.8709677419354839
+  },
+  "USEF Fourth 3": {
+    "name": "USEF Fourth 3",
+    "movements": [
+      {
+        "number": 1,
+        "name": "Entry halt from canter",
+        "weight": 1,
+        "brilliance": 1
+      },
+      {
+        "number": 2,
+        "name": "Medium trot",
+        "weight": 1,
+        "brilliance": 1
+      },
+      {
+        "number": 3,
+        "name": "Shoulder-in right",
+        "weight": 1,
+        "brilliance": 1
+      },
+      {
+        "number": 4,
+        "name": "Trot half-pass right",
+        "weight": 1,
+        "brilliance": 1
+      },
+      {
+        "number": 5,
+        "name": "Extended trot",
+        "weight": 1,
+        "brilliance": 1
+      },
+      {
+        "number": 6,
+        "name": "Trot transitions",
+        "weight": 2,
+        "brilliance": 1
+      },
+      {
+        "number": 7,
+        "name": "Halt and rein-back into trot",
+        "weight": 2,
+        "brilliance": 0
+      },
+      {
+        "number": 8,
+        "name": "Shoulder-in left",
+        "weight": 1,
+        "brilliance": 1
+      },
+      {
+        "number": 9,
+        "name": "Trot half-pass left",
+        "weight": 1,
+        "brilliance": 1
+      },
+      {
+        "number": 10,
+        "name": "Collected walk",
+        "weight": 2,
+        "brilliance": 1
+      },
+      {
+        "number": 11,
+        "name": "Extended walk",
+        "weight": 2,
+        "brilliance": 1
+      },
+      {
+        "number": 12,
+        "name": "Left canter depart",
+        "weight": 1,
+        "brilliance": 1
+      },
+      {
+        "number": 13,
+        "name": "Canter half-pass and half circle left",
+        "weight": 1,
+        "brilliance": 1
+      },
+      {
+        "number": 14,
+        "name": "Working canter half pirouette left",
+        "weight": 2,
+        "brilliance": 1
+      },
+      {
+        "number": 15,
+        "name": "Flying change",
+        "weight": 1,
+        "brilliance": 1
+      },
+      {
+        "number": 16,
+        "name": "Medium canter",
+        "weight": 1,
+        "brilliance": 1
+      },
+      {
+        "number": 17,
+        "name": "Canter half-pass and half circle right",
+        "weight": 1,
+        "brilliance": 1
+      },
+      {
+        "number": 18,
+        "name": "Working canter half pirouette right",
+        "weight": 2,
+        "brilliance": 1
+      },
+      {
+        "number": 19,
+        "name": "Flying change",
+        "weight": 1,
+        "brilliance": 1
+      },
+      {
+        "number": 20,
+        "name": "Extended canter",
+        "weight": 1,
+        "brilliance": 1
+      },
+      {
+        "number": 21,
+        "name": "Collect and change lead",
+        "weight": 1,
+        "brilliance": 1
+      },
+      {
+        "number": 22,
+        "name": "Three three-tempis",
+        "weight": 2,
+        "brilliance": 1
+      },
+      {
+        "number": 23,
+        "name": "Return to trot",
+        "weight": 1,
+        "brilliance": 1
+      },
+      {
+        "number": 24,
+        "name": "Final halt",
+        "weight": 1,
+        "brilliance": 1
+      }
+    ],
+    "movement_count": 24,
+    "total_weight": 31,
+    "brilliance_weight": 29,
+    "B": 0.9354838709677419
+  },
+  "FEI Prix St Georges": {
+    "name": "FEI Prix St Georges",
+    "movements": [
+      {
+        "number": 1,
+        "name": "Entry halt from canter",
+        "weight": 1,
+        "brilliance": 1
+      },
+      {
+        "number": 2,
+        "name": "Medium trot",
+        "weight": 1,
+        "brilliance": 1
+      },
+      {
+        "number": 3,
+        "name": "Shoulder-in left",
+        "weight": 1,
+        "brilliance": 1
+      },
+      {
+        "number": 4,
+        "name": "Trot volte left 8 m",
+        "weight": 1,
+        "brilliance": 1
+      },
+      {
+        "number": 5,
+        "name": "Trot half-pass left",
+        "weight": 2,
+        "brilliance": 1
+      },
+      {
+        "number": 6,
+        "name": "Extended trot",
+        "weight": 1,
+        "brilliance": 1
+      },
+      {
+        "number": 7,
+        "name": "Trot transitions",
+        "weight": 1,
+        "brilliance": 1
+      },
+      {
+        "number": 8,
+        "name": "Shoulder-in right",
+        "weight": 1,
+        "brilliance": 1
+      },
+      {
+        "number": 9,
+        "name": "Trot volte right 8 m",
+        "weight": 1,
+        "brilliance": 1
+      },
+      {
+        "number": 10,
+        "name": "Trot half-pass right",
+        "weight": 2,
+        "brilliance": 1
+      },
+      {
+        "number": 11,
+        "name": "Walk half pirouette left",
+        "weight": 1,
+        "brilliance": 0
+      },
+      {
+        "number": 12,
+        "name": "Walk half pirouette right",
+        "weight": 1,
+        "brilliance": 0
+      },
+      {
+        "number": 13,
+        "name": "Collected walk quality",
+        "weight": 2,
+        "brilliance": 1
+      },
+      {
+        "number": 14,
+        "name": "Extended walk",
+        "weight": 2,
+        "brilliance": 1
+      },
+      {
+        "number": 15,
+        "name": "Left canter depart",
+        "weight": 1,
+        "brilliance": 1
+      },
+      {
+        "number": 16,
+        "name": "Canter half-pass left and change",
+        "weight": 1,
+        "brilliance": 1
+      },
+      {
+        "number": 17,
+        "name": "Canter half-pass right and change",
+        "weight": 1,
+        "brilliance": 1
+      },
+      {
+        "number": 18,
+        "name": "Canter half pirouette left",
+        "weight": 2,
+        "brilliance": 1
+      },
+      {
+        "number": 19,
+        "name": "Counter-canter and flying change",
+        "weight": 1,
+        "brilliance": 1
+      },
+      {
+        "number": 20,
+        "name": "Canter half pirouette right",
+        "weight": 2,
+        "brilliance": 1
+      },
+      {
+        "number": 21,
+        "name": "Counter-canter and flying change",
+        "weight": 1,
+        "brilliance": 1
+      },
+      {
+        "number": 22,
+        "name": "Five four-tempis",
+        "weight": 1,
+        "brilliance": 1
+      },
+      {
+        "number": 23,
+        "name": "Five three-tempis",
+        "weight": 1,
+        "brilliance": 1
+      },
+      {
+        "number": 24,
+        "name": "Extended canter",
+        "weight": 1,
+        "brilliance": 1
+      },
+      {
+        "number": 25,
+        "name": "Collect and change lead",
+        "weight": 1,
+        "brilliance": 1
+      },
+      {
+        "number": 26,
+        "name": "Final halt",
+        "weight": 1,
+        "brilliance": 1
+      }
+    ],
+    "movement_count": 26,
+    "total_weight": 32,
+    "brilliance_weight": 30,
+    "B": 0.9375
+  },
+  "FEI Intermediate I": {
+    "name": "FEI Intermediate I",
+    "movements": [
+      {
+        "number": 1,
+        "name": "Entry halt from canter",
+        "weight": 1,
+        "brilliance": 1
+      },
+      {
+        "number": 2,
+        "name": "Extended trot",
+        "weight": 1,
+        "brilliance": 1
+      },
+      {
+        "number": 3,
+        "name": "Shoulder-in right",
+        "weight": 1,
+        "brilliance": 1
+      },
+      {
+        "number": 4,
+        "name": "Trot volte right 8 m",
+        "weight": 1,
+        "brilliance": 1
+      },
+      {
+        "number": 5,
+        "name": "Trot half-pass right",
+        "weight": 2,
+        "brilliance": 1
+      },
+      {
+        "number": 6,
+        "name": "Halt and rein-back into trot",
+        "weight": 1,
+        "brilliance": 0
+      },
+      {
+        "number": 7,
+        "name": "Trot half-pass left",
+        "weight": 2,
+        "brilliance": 1
+      },
+      {
+        "number": 8,
+        "name": "Trot volte left 8 m",
+        "weight": 1,
+        "brilliance": 1
+      },
+      {
+        "number": 9,
+        "name": "Shoulder-in left",
+        "weight": 1,
+        "brilliance": 1
+      },
+      {
+        "number": 10,
+        "name": "Medium trot",
+        "weight": 1,
+        "brilliance": 1
+      },
+      {
+        "number": 11,
+        "name": "Collected walk",
+        "weight": 2,
+        "brilliance": 1
+      },
+      {
+        "number": 12,
+        "name": "Extended walk",
+        "weight": 2,
+        "brilliance": 1
+      },
+      {
+        "number": 13,
+        "name": "Right canter depart",
+        "weight": 1,
+        "brilliance": 1
+      },
+      {
+        "number": 14,
+        "name": "Three canter half-passes with changes",
+        "weight": 2,
+        "brilliance": 1
+      },
+      {
+        "number": 15,
+        "name": "Extended canter",
+        "weight": 1,
+        "brilliance": 1
+      },
+      {
+        "number": 16,
+        "name": "Collect and change lead",
+        "weight": 1,
+        "brilliance": 1
+      },
+      {
+        "number": 17,
+        "name": "Five three-tempis",
+        "weight": 1,
+        "brilliance": 1
+      },
+      {
+        "number": 18,
+        "name": "Canter pirouette left",
+        "weight": 2,
+        "brilliance": 1
+      },
+      {
+        "number": 19,
+        "name": "Flying change",
+        "weight": 1,
+        "brilliance": 1
+      },
+      {
+        "number": 20,
+        "name": "Canter pirouette right",
+        "weight": 2,
+        "brilliance": 1
+      },
+      {
+        "number": 21,
+        "name": "Flying change",
+        "weight": 1,
+        "brilliance": 1
+      },
+      {
+        "number": 22,
+        "name": "Seven two-tempis",
+        "weight": 1,
+        "brilliance": 1
+      },
+      {
+        "number": 23,
+        "name": "Return to trot",
+        "weight": 1,
+        "brilliance": 1
+      },
+      {
+        "number": 24,
+        "name": "Extended trot",
+        "weight": 1,
+        "brilliance": 1
+      },
+      {
+        "number": 25,
+        "name": "Final halt",
+        "weight": 1,
+        "brilliance": 1
+      }
+    ],
+    "movement_count": 25,
+    "total_weight": 32,
+    "brilliance_weight": 31,
+    "B": 0.96875
+  },
+  "FEI Intermediate A": {
+    "name": "FEI Intermediate A",
+    "movements": [
+      {
+        "number": 1,
+        "name": "Entry halt from canter",
+        "weight": 1,
+        "brilliance": 1
+      },
+      {
+        "number": 2,
+        "name": "Extended trot",
+        "weight": 1,
+        "brilliance": 1
+      },
+      {
+        "number": 3,
+        "name": "Trot transitions",
+        "weight": 1,
+        "brilliance": 1
+      },
+      {
+        "number": 4,
+        "name": "Three trot half-passes",
+        "weight": 2,
+        "brilliance": 1
+      },
+      {
+        "number": 5,
+        "name": "Half circle to passage",
+        "weight": 1,
+        "brilliance": 1
+      },
+      {
+        "number": 6,
+        "name": "Passage",
+        "weight": 1,
+        "brilliance": 1
+      },
+      {
+        "number": 7,
+        "name": "Piaffe",
+        "weight": 1,
+        "brilliance": 1
+      },
+      {
+        "number": 8,
+        "name": "Passage–piaffe–trot transitions",
+        "weight": 1,
+        "brilliance": 1
+      },
+      {
+        "number": 9,
+        "name": "Extended walk",
+        "weight": 2,
+        "brilliance": 1
+      },
+      {
+        "number": 10,
+        "name": "Collected walk",
+        "weight": 2,
+        "brilliance": 1
+      },
+      {
+        "number": 11,
+        "name": "Piaffe",
+        "weight": 1,
+        "brilliance": 1
+      },
+      {
+        "number": 12,
+        "name": "Walk–piaffe–trot transitions",
+        "weight": 1,
+        "brilliance": 1
+      },
+      {
+        "number": 13,
+        "name": "Extended trot",
+        "weight": 1,
+        "brilliance": 1
+      },
+      {
+        "number": 14,
+        "name": "Trot transitions",
+        "weight": 1,
+        "brilliance": 1
+      },
+      {
+        "number": 15,
+        "name": "Left canter depart",
+        "weight": 1,
+        "brilliance": 1
+      },
+      {
+        "number": 16,
+        "name": "Extended canter and flying change",
+        "weight": 1,
+        "brilliance": 1
+      },
+      {
+        "number": 17,
+        "name": "Canter half-pass right",
+        "weight": 1,
+        "brilliance": 1
+      },
+      {
+        "number": 18,
+        "name": "Canter pirouette left",
+        "weight": 2,
+        "brilliance": 1
+      },
+      {
+        "number": 19,
+        "name": "Flying change",
+        "weight": 1,
+        "brilliance": 1
+      },
+      {
+        "number": 20,
+        "name": "Seven two-tempis",
+        "weight": 1,
+        "brilliance": 1
+      },
+      {
+        "number": 21,
+        "name": "Canter half-pass left",
+        "weight": 1,
+        "brilliance": 1
+      },
+      {
+        "number": 22,
+        "name": "Canter pirouette right",
+        "weight": 2,
+        "brilliance": 1
+      },
+      {
+        "number": 23,
+        "name": "Flying change",
+        "weight": 1,
+        "brilliance": 1
+      },
+      {
+        "number": 24,
+        "name": "Seven one-tempis",
+        "weight": 1,
+        "brilliance": 1
+      },
+      {
+        "number": 25,
+        "name": "Centerline transition to passage",
+        "weight": 1,
+        "brilliance": 1
+      },
+      {
+        "number": 26,
+        "name": "Passage",
+        "weight": 1,
+        "brilliance": 1
+      },
+      {
+        "number": 27,
+        "name": "Trot and final halt",
+        "weight": 1,
+        "brilliance": 1
+      }
+    ],
+    "movement_count": 27,
+    "total_weight": 32,
+    "brilliance_weight": 32,
+    "B": 1.0
+  },
+  "FEI Intermediate B": {
+    "name": "FEI Intermediate B",
+    "movements": [
+      {
+        "number": 1,
+        "name": "Entry halt from canter",
+        "weight": 1,
+        "brilliance": 1
+      },
+      {
+        "number": 2,
+        "name": "Extended trot",
+        "weight": 1,
+        "brilliance": 1
+      },
+      {
+        "number": 3,
+        "name": "Trot transitions",
+        "weight": 1,
+        "brilliance": 1
+      },
+      {
+        "number": 4,
+        "name": "Trot half-pass left",
+        "weight": 2,
+        "brilliance": 1
+      },
+      {
+        "number": 5,
+        "name": "Transition to passage",
+        "weight": 1,
+        "brilliance": 1
+      },
+      {
+        "number": 6,
+        "name": "Passage",
+        "weight": 1,
+        "brilliance": 1
+      },
+      {
+        "number": 7,
+        "name": "Piaffe",
+        "weight": 2,
+        "brilliance": 1
+      },
+      {
+        "number": 8,
+        "name": "Passage and piaffe transitions",
+        "weight": 1,
+        "brilliance": 1
+      },
+      {
+        "number": 9,
+        "name": "Passage",
+        "weight": 1,
+        "brilliance": 1
+      },
+      {
+        "number": 10,
+        "name": "Trot half-pass right",
+        "weight": 2,
+        "brilliance": 1
+      },
+      {
+        "number": 11,
+        "name": "Passage",
+        "weight": 1,
+        "brilliance": 1
+      },
+      {
+        "number": 12,
+        "name": "Piaffe",
+        "weight": 2,
+        "brilliance": 1
+      },
+      {
+        "number": 13,
+        "name": "Passage and piaffe transitions",
+        "weight": 1,
+        "brilliance": 1
+      },
+      {
+        "number": 14,
+        "name": "Passage",
+        "weight": 1,
+        "brilliance": 1
+      },
+      {
+        "number": 15,
+        "name": "Extended walk",
+        "weight": 2,
+        "brilliance": 1
+      },
+      {
+        "number": 16,
+        "name": "Collected walk",
+        "weight": 2,
+        "brilliance": 1
+      },
+      {
+        "number": 17,
+        "name": "Halt and rein-back into canter",
+        "weight": 1,
+        "brilliance": 0
+      },
+      {
+        "number": 18,
+        "name": "Seven two-tempis",
+        "weight": 1,
+        "brilliance": 1
+      },
+      {
+        "number": 19,
+        "name": "Four canter half-passes with changes",
+        "weight": 2,
+        "brilliance": 1
+      },
+      {
+        "number": 20,
+        "name": "Extended canter and flying change",
+        "weight": 1,
+        "brilliance": 1
+      },
+      {
+        "number": 21,
+        "name": "Nine one-tempis",
+        "weight": 1,
+        "brilliance": 1
+      },
+      {
+        "number": 22,
+        "name": "Canter pirouette right",
+        "weight": 2,
+        "brilliance": 1
+      },
+      {
+        "number": 23,
+        "name": "Flying change",
+        "weight": 1,
+        "brilliance": 1
+      },
+      {
+        "number": 24,
+        "name": "Canter pirouette left",
+        "weight": 2,
+        "brilliance": 1
+      },
+      {
+        "number": 25,
+        "name": "Flying change",
+        "weight": 1,
+        "brilliance": 1
+      },
+      {
+        "number": 26,
+        "name": "Final halt",
+        "weight": 1,
+        "brilliance": 1
+      }
+    ],
+    "movement_count": 26,
+    "total_weight": 35,
+    "brilliance_weight": 34,
+    "B": 0.9714285714285714
+  },
+  "FEI Intermediate II": {
+    "name": "FEI Intermediate II",
+    "movements": [
+      {
+        "number": 1,
+        "name": "Entry halt from canter",
+        "weight": 1,
+        "brilliance": 1
+      },
+      {
+        "number": 2,
+        "name": "Extended trot",
+        "weight": 1,
+        "brilliance": 1
+      },
+      {
+        "number": 3,
+        "name": "Three trot half-passes",
+        "weight": 2,
+        "brilliance": 1
+      },
+      {
+        "number": 4,
+        "name": "Transition to passage",
+        "weight": 1,
+        "brilliance": 1
+      },
+      {
+        "number": 5,
+        "name": "Diagonal passage",
+        "weight": 1,
+        "brilliance": 1
+      },
+      {
+        "number": 6,
+        "name": "Piaffe",
+        "weight": 1,
+        "brilliance": 1
+      },
+      {
+        "number": 7,
+        "name": "Passage and piaffe transitions",
+        "weight": 1,
+        "brilliance": 1
+      },
+      {
+        "number": 8,
+        "name": "Passage",
+        "weight": 1,
+        "brilliance": 1
+      },
+      {
+        "number": 9,
+        "name": "Piaffe",
+        "weight": 1,
+        "brilliance": 1
+      },
+      {
+        "number": 10,
+        "name": "Passage and piaffe transitions",
+        "weight": 1,
+        "brilliance": 1
+      },
+      {
+        "number": 11,
+        "name": "Passage",
+        "weight": 1,
+        "brilliance": 1
+      },
+      {
+        "number": 12,
+        "name": "Extended walk",
+        "weight": 2,
+        "brilliance": 1
+      },
+      {
+        "number": 13,
+        "name": "Collected walk",
+        "weight": 2,
+        "brilliance": 1
+      },
+      {
+        "number": 14,
+        "name": "Right canter depart",
+        "weight": 1,
+        "brilliance": 1
+      },
+      {
+        "number": 15,
+        "name": "Medium canter and change",
+        "weight": 1,
+        "brilliance": 1
+      },
+      {
+        "number": 16,
+        "name": "Canter half-pass left",
+        "weight": 1,
+        "brilliance": 1
+      },
+      {
+        "number": 17,
+        "name": "Canter pirouette left",
+        "weight": 2,
+        "brilliance": 1
+      },
+      {
+        "number": 18,
+        "name": "Extended canter",
+        "weight": 1,
+        "brilliance": 1
+      },
+      {
+        "number": 19,
+        "name": "Collect and change lead",
+        "weight": 1,
+        "brilliance": 1
+      },
+      {
+        "number": 20,
+        "name": "Canter half-pass right",
+        "weight": 1,
+        "brilliance": 1
+      },
+      {
+        "number": 21,
+        "name": "Canter pirouette right",
+        "weight": 2,
+        "brilliance": 1
+      },
+      {
+        "number": 22,
+        "name": "Seven two-tempis",
+        "weight": 1,
+        "brilliance": 1
+      },
+      {
+        "number": 23,
+        "name": "Eleven one-tempis",
+        "weight": 1,
+        "brilliance": 1
+      },
+      {
+        "number": 24,
+        "name": "Return to trot",
+        "weight": 1,
+        "brilliance": 1
+      },
+      {
+        "number": 25,
+        "name": "Extended trot",
+        "weight": 1,
+        "brilliance": 1
+      },
+      {
+        "number": 26,
+        "name": "Centerline passage",
+        "weight": 1,
+        "brilliance": 1
+      },
+      {
+        "number": 27,
+        "name": "Final halt",
+        "weight": 1,
+        "brilliance": 1
+      }
+    ],
+    "movement_count": 27,
+    "total_weight": 32,
+    "brilliance_weight": 32,
+    "B": 1.0
+  },
+  "FEI Grand Prix": {
+    "name": "FEI Grand Prix",
+    "movements": [
+      {
+        "number": 1,
+        "name": "Entry halt from canter",
+        "weight": 1,
+        "brilliance": 1
+      },
+      {
+        "number": 2,
+        "name": "Extended trot",
+        "weight": 1,
+        "brilliance": 1
+      },
+      {
+        "number": 3,
+        "name": "Trot half-pass right",
+        "weight": 2,
+        "brilliance": 1
+      },
+      {
+        "number": 4,
+        "name": "Trot half-pass left",
+        "weight": 2,
+        "brilliance": 1
+      },
+      {
+        "number": 5,
+        "name": "Halt and rein-back into trot",
+        "weight": 1,
+        "brilliance": 0
+      },
+      {
+        "number": 6,
+        "name": "Extended trot",
+        "weight": 1,
+        "brilliance": 1
+      },
+      {
+        "number": 7,
+        "name": "Passage",
+        "weight": 1,
+        "brilliance": 1
+      },
+      {
+        "number": 8,
+        "name": "Piaffe",
+        "weight": 2,
+        "brilliance": 1
+      },
+      {
+        "number": 9,
+        "name": "Passage and piaffe transitions",
+        "weight": 1,
+        "brilliance": 1
+      },
+      {
+        "number": 10,
+        "name": "Passage",
+        "weight": 1,
+        "brilliance": 1
+      },
+      {
+        "number": 11,
+        "name": "Extended walk",
+        "weight": 2,
+        "brilliance": 1
+      },
+      {
+        "number": 12,
+        "name": "Collected walk",
+        "weight": 2,
+        "brilliance": 1
+      },
+      {
+        "number": 13,
+        "name": "Walk to passage",
+        "weight": 1,
+        "brilliance": 1
+      },
+      {
+        "number": 14,
+        "name": "Passage",
+        "weight": 1,
+        "brilliance": 1
+      },
+      {
+        "number": 15,
+        "name": "Piaffe",
+        "weight": 2,
+        "brilliance": 1
+      },
+      {
+        "number": 16,
+        "name": "Passage and piaffe transitions",
+        "weight": 1,
+        "brilliance": 1
+      },
+      {
+        "number": 17,
+        "name": "Passage",
+        "weight": 1,
+        "brilliance": 1
+      },
+      {
+        "number": 18,
+        "name": "Left canter depart",
+        "weight": 1,
+        "brilliance": 1
+      },
+      {
+        "number": 19,
+        "name": "Nine two-tempis",
+        "weight": 1,
+        "brilliance": 1
+      },
+      {
+        "number": 20,
+        "name": "Extended canter",
+        "weight": 1,
+        "brilliance": 1
+      },
+      {
+        "number": 21,
+        "name": "Collect and change lead",
+        "weight": 1,
+        "brilliance": 1
+      },
+      {
+        "number": 22,
+        "name": "Five canter half-passes with changes",
+        "weight": 2,
+        "brilliance": 1
+      },
+      {
+        "number": 23,
+        "name": "Fifteen one-tempis",
+        "weight": 2,
+        "brilliance": 1
+      },
+      {
+        "number": 24,
+        "name": "Canter pirouette left",
+        "weight": 2,
+        "brilliance": 1
+      },
+      {
+        "number": 25,
+        "name": "Flying change",
+        "weight": 1,
+        "brilliance": 1
+      },
+      {
+        "number": 26,
+        "name": "Canter pirouette right",
+        "weight": 2,
+        "brilliance": 1
+      },
+      {
+        "number": 27,
+        "name": "Return to trot",
+        "weight": 1,
+        "brilliance": 1
+      },
+      {
+        "number": 28,
+        "name": "Extended trot",
+        "weight": 1,
+        "brilliance": 1
+      },
+      {
+        "number": 29,
+        "name": "Centerline passage",
+        "weight": 1,
+        "brilliance": 1
+      },
+      {
+        "number": 30,
+        "name": "Piaffe",
+        "weight": 2,
+        "brilliance": 1
+      },
+      {
+        "number": 31,
+        "name": "Passage and piaffe transitions",
+        "weight": 1,
+        "brilliance": 1
+      },
+      {
+        "number": 32,
+        "name": "Passage",
+        "weight": 1,
+        "brilliance": 1
+      },
+      {
+        "number": 33,
+        "name": "Final halt",
+        "weight": 1,
+        "brilliance": 1
+      }
+    ],
+    "movement_count": 33,
+    "total_weight": 44,
+    "brilliance_weight": 43,
+    "B": 0.9772727272727273
+  },
+  "FEI Grand Prix Special": {
+    "name": "FEI Grand Prix Special",
+    "movements": [
+      {
+        "number": 1,
+        "name": "Entry halt from canter",
+        "weight": 1,
+        "brilliance": 1
+      },
+      {
+        "number": 2,
+        "name": "Extended trot",
+        "weight": 1,
+        "brilliance": 1
+      },
+      {
+        "number": 3,
+        "name": "Trot half-pass left",
+        "weight": 2,
+        "brilliance": 1
+      },
+      {
+        "number": 4,
+        "name": "Passage",
+        "weight": 1,
+        "brilliance": 1
+      },
+      {
+        "number": 5,
+        "name": "Extended trot",
+        "weight": 1,
+        "brilliance": 1
+      },
+      {
+        "number": 6,
+        "name": "Passage and trot transitions",
+        "weight": 1,
+        "brilliance": 1
+      },
+      {
+        "number": 7,
+        "name": "Passage",
+        "weight": 1,
+        "brilliance": 1
+      },
+      {
+        "number": 8,
+        "name": "Trot half-pass right",
+        "weight": 2,
+        "brilliance": 1
+      },
+      {
+        "number": 9,
+        "name": "Passage",
+        "weight": 1,
+        "brilliance": 1
+      },
+      {
+        "number": 10,
+        "name": "Extended trot",
+        "weight": 1,
+        "brilliance": 1
+      },
+      {
+        "number": 11,
+        "name": "Passage and trot transitions",
+        "weight": 1,
+        "brilliance": 1
+      },
+      {
+        "number": 12,
+        "name": "Passage",
+        "weight": 1,
+        "brilliance": 1
+      },
+      {
+        "number": 13,
+        "name": "Extended walk",
+        "weight": 2,
+        "brilliance": 1
+      },
+      {
+        "number": 14,
+        "name": "Collected walk",
+        "weight": 2,
+        "brilliance": 1
+      },
+      {
+        "number": 15,
+        "name": "Piaffe",
+        "weight": 2,
+        "brilliance": 1
+      },
+      {
+        "number": 16,
+        "name": "Walk–piaffe–passage transitions",
+        "weight": 1,
+        "brilliance": 1
+      },
+      {
+        "number": 17,
+        "name": "Passage",
+        "weight": 1,
+        "brilliance": 1
+      },
+      {
+        "number": 18,
+        "name": "Piaffe",
+        "weight": 2,
+        "brilliance": 1
+      },
+      {
+        "number": 19,
+        "name": "Passage and piaffe transitions",
+        "weight": 1,
+        "brilliance": 1
+      },
+      {
+        "number": 20,
+        "name": "Passage",
+        "weight": 1,
+        "brilliance": 1
+      },
+      {
+        "number": 21,
+        "name": "Right canter depart",
+        "weight": 1,
+        "brilliance": 1
+      },
+      {
+        "number": 22,
+        "name": "Canter half-pass right and change",
+        "weight": 1,
+        "brilliance": 1
+      },
+      {
+        "number": 23,
+        "name": "Canter half-pass left and change",
+        "weight": 1,
+        "brilliance": 1
+      },
+      {
+        "number": 24,
+        "name": "Nine two-tempis",
+        "weight": 1,
+        "brilliance": 1
+      },
+      {
+        "number": 25,
+        "name": "Fifteen one-tempis",
+        "weight": 1,
+        "brilliance": 1
+      },
+      {
+        "number": 26,
+        "name": "Extended canter and change",
+        "weight": 1,
+        "brilliance": 1
+      },
+      {
+        "number": 27,
+        "name": "Canter pirouette left",
+        "weight": 2,
+        "brilliance": 1
+      },
+      {
+        "number": 28,
+        "name": "Nine one-tempis",
+        "weight": 1,
+        "brilliance": 1
+      },
+      {
+        "number": 29,
+        "name": "Canter pirouette right",
+        "weight": 2,
+        "brilliance": 1
+      },
+      {
+        "number": 30,
+        "name": "Return to trot",
+        "weight": 1,
+        "brilliance": 1
+      },
+      {
+        "number": 31,
+        "name": "Extended trot",
+        "weight": 1,
+        "brilliance": 1
+      },
+      {
+        "number": 32,
+        "name": "Centerline passage",
+        "weight": 1,
+        "brilliance": 1
+      },
+      {
+        "number": 33,
+        "name": "Piaffe",
+        "weight": 2,
+        "brilliance": 1
+      },
+      {
+        "number": 34,
+        "name": "Passage and piaffe transitions",
+        "weight": 1,
+        "brilliance": 1
+      },
+      {
+        "number": 35,
+        "name": "Passage",
+        "weight": 1,
+        "brilliance": 1
+      },
+      {
+        "number": 36,
+        "name": "Final halt",
+        "weight": 1,
+        "brilliance": 1
+      }
+    ],
+    "movement_count": 36,
+    "total_weight": 45,
+    "brilliance_weight": 45,
+    "B": 1.0
+  },
+  "FEI Grand Prix 16-25": {
+    "name": "FEI Grand Prix 16-25",
+    "movements": [
+      {
+        "number": 1,
+        "name": "Entry halt from canter",
+        "weight": 1,
+        "brilliance": 1
+      },
+      {
+        "number": 2,
+        "name": "Extended trot",
+        "weight": 1,
+        "brilliance": 1
+      },
+      {
+        "number": 3,
+        "name": "Trot transitions",
+        "weight": 1,
+        "brilliance": 1
+      },
+      {
+        "number": 4,
+        "name": "Four trot half-passes",
+        "weight": 2,
+        "brilliance": 1
+      },
+      {
+        "number": 5,
+        "name": "Transition to passage",
+        "weight": 1,
+        "brilliance": 1
+      },
+      {
+        "number": 6,
+        "name": "Passage half volte right",
+        "weight": 1,
+        "brilliance": 1
+      },
+      {
+        "number": 7,
+        "name": "Piaffe",
+        "weight": 1,
+        "brilliance": 1
+      },
+      {
+        "number": 8,
+        "name": "Passage and piaffe transitions",
+        "weight": 1,
+        "brilliance": 1
+      },
+      {
+        "number": 9,
+        "name": "Passage half volte left",
+        "weight": 1,
+        "brilliance": 1
+      },
+      {
+        "number": 10,
+        "name": "Medium trot",
+        "weight": 1,
+        "brilliance": 1
+      },
+      {
+        "number": 11,
+        "name": "Passage",
+        "weight": 1,
+        "brilliance": 1
+      },
+      {
+        "number": 12,
+        "name": "Piaffe",
+        "weight": 1,
+        "brilliance": 1
+      },
+      {
+        "number": 13,
+        "name": "Passage and piaffe transitions",
+        "weight": 1,
+        "brilliance": 1
+      },
+      {
+        "number": 14,
+        "name": "Passage",
+        "weight": 1,
+        "brilliance": 1
+      },
+      {
+        "number": 15,
+        "name": "Extended walk",
+        "weight": 2,
+        "brilliance": 1
+      },
+      {
+        "number": 16,
+        "name": "Collected walk",
+        "weight": 2,
+        "brilliance": 1
+      },
+      {
+        "number": 17,
+        "name": "Right canter depart",
+        "weight": 1,
+        "brilliance": 1
+      },
+      {
+        "number": 18,
+        "name": "Extended canter",
+        "weight": 1,
+        "brilliance": 1
+      },
+      {
+        "number": 19,
+        "name": "Collect and change lead",
+        "weight": 1,
+        "brilliance": 1
+      },
+      {
+        "number": 20,
+        "name": "Canter half-pass left",
+        "weight": 1,
+        "brilliance": 1
+      },
+      {
+        "number": 21,
+        "name": "Canter pirouette left",
+        "weight": 2,
+        "brilliance": 1
+      },
+      {
+        "number": 22,
+        "name": "Nine two-tempis",
+        "weight": 1,
+        "brilliance": 1
+      },
+      {
+        "number": 23,
+        "name": "Canter half-pass right",
+        "weight": 1,
+        "brilliance": 1
+      },
+      {
+        "number": 24,
+        "name": "Canter pirouette right",
+        "weight": 2,
+        "brilliance": 1
+      },
+      {
+        "number": 25,
+        "name": "Fifteen one-tempis",
+        "weight": 2,
+        "brilliance": 1
+      },
+      {
+        "number": 26,
+        "name": "Centerline trot",
+        "weight": 1,
+        "brilliance": 1
+      },
+      {
+        "number": 27,
+        "name": "Passage",
+        "weight": 1,
+        "brilliance": 1
+      },
+      {
+        "number": 28,
+        "name": "Piaffe",
+        "weight": 1,
+        "brilliance": 1
+      },
+      {
+        "number": 29,
+        "name": "Passage and piaffe transitions",
+        "weight": 1,
+        "brilliance": 1
+      },
+      {
+        "number": 30,
+        "name": "Passage",
+        "weight": 1,
+        "brilliance": 1
+      },
+      {
+        "number": 31,
+        "name": "Final halt",
+        "weight": 1,
+        "brilliance": 1
+      }
+    ],
+    "movement_count": 31,
+    "total_weight": 37,
+    "brilliance_weight": 37,
+    "B": 1.0
+  }
+}
