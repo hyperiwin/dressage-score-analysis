@@ -36,16 +36,17 @@ The **score threshold** conditions on one fixed horse-level training effect; it 
 No Monte Carlo sampling is required because parametric distributions are assumed for the score model; the app evaluates movement probabilities with Gauss–Jacobi quadrature, uses exact weighted discrete convolution for total scores, and quadrature over the horse-level effect/pairs.
 
 Default parameters and justifications: 
-- `z0=6`: A score of 6 is "satisfactory" per judging criteria.
--  `\lambda=.62`: A half point increase in gait score correlates to a 3 pp test score improvement ([Data Driven Dressage]( https://datadrivendressage.substack.com/p/the-collective-marks-part-1-i-looked)) Though these 
--   `r=-.14`: Assume a slightly negative rider impact since the rider collective generally won't exceed the gait score.
--   `x=2.5`: The score adjustment from gait score in practice is generally not more than 2 points either direction.
--   `sigma_h=.36`: Standard deviation on horse training adjustment (population). Two standard deviations won't change movement scores more than 0.72 marks.
--   `sigma_m=.25`: Standard deviation on per movement horse training adjustments, conditioned on training adjustment (per horse). Two standard deviations won't change the score for an individual horse on an individual movement more than 0.5 marks.
--   `sigma_e=.05`: Standard deviation on residual noise/error can push scores over/under 0.5 mark thresholds and adds realizable variability due to factors not accounted for by other terms in the model.
-**Note:** The random variables in the model are mean 0 and follow Beta distributions defined by the standard deviations above. 
+- `$z_0=6$`: A score of 6 is "satisfactory" per judging criteria.
+-  `$\lambda=0.62$`: A half point increase in gait score correlates to a 3 pp test score improvement ([Data Driven Dressage]( https://datadrivendressage.substack.com/p/the-collective-marks-part-1-i-looked)). Note these data show test-level statistics rather than movement statistics.  
+-   `$r=-0.14$`: Assume a slightly negative rider impact since the rider collective generally won't exceed the gait score.
+-   `$x=2.5$`: The score adjustment from gait score in practice is generally not more than 2 points either direction.
+-   `$\sigma_h=0.36$`: Standard deviation on horse training adjustment (population). Two standard deviations won't change movement scores more than 0.72 marks.
+-   `$\sigma_m=0.25$`: Standard deviation on per movement horse training adjustments, conditioned on training adjustment (per horse). Two standard deviations won't change the score for an individual horse on an individual movement more than 0.5 marks.
+-   `$\sigma_e=0.05$`: Standard deviation on residual noise/error can push scores over/under 0.5 mark thresholds and adds realizable variability due to factors not accounted for by other terms in the model.
+-   
+**Note:** The random variables in the model are mean 0 and are linear in random variables drawn from Beta distributions defined by the standard deviations above and appropriate support bounds. The complete models are described in pages/model.py 
 
-**Limits:** This is an illustrative, assumption-driven scoring model, not a verified model of actual competition results. Scores include numbered movements only; no collectives, penalties, freestyles, or multiple-judge scoring. The movement classification is not an empirical law.
+**Limits:** This is an illustrative, assumption-driven scoring model, not a verified model of actual competition results. True distribution of training quality, rider skill, and raw gait quality are not directly measurable. This analysis hypothesizes a linear model based on scoring practices articulated by dressage judges (gait quality provides the base score, adjusted by basics, essence of the movement, and modifiers). We assume basics are primarily a function of horse training, and essence and modifiers are primarily functions of rider skill. Scores include numbered movements only: no collectives, penalties, freestyles, or multiple-judge scoring. The movement classification of "brilliance" vs. "non-brilliance" is not rigorously defined, but documentation will be added as soon as possible to justify the selected movements for "non-brilliance" (reinback, turn on the haunches, walk pirouette, free walk).
 
 ## Files
 
@@ -59,11 +60,12 @@ dressage_plots.py              # Plotting functions
 data/test_definitions.json     # Snapshot of movement coefficients and classifications
 data/brilliance_factors.csv    # B for each test, generated ONCE
 data/brilliance_factors.png    # Static B chart, generated ONCE
+data/Dressage_Tests.xlsx       # All dressage tests compiled (USEF, FEI)
 tests/test_model.py            # Regression tests against last notebook
 build_static_data_once.py      # Optional OFFLINE-only script; not imported in app
 ```
 
-The reference workbook `Dressage_Tests.xlsx` is deliberately not included in the deployment ZIP to minimize unnecessary exposure of workbook metadata and to avoid runtime spreadsheet dependencies. If you later want to update the static definitions, place that workbook at `source_workbook/Dressage_Tests.xlsx` in a separate working copy and run `python build_static_data_once.py` in an environment with `artifact_tool` installed. This updates the JSON and CSV snapshot; update the static chart separately. **The live application never invokes that script.**
+To update static definitions related to dressage tests, update the workbook at `data/Dressage_Tests.xlsx` in a separate working copy and run `python build_static_data_once.py` in an environment with `artifact_tool` installed. This updates the JSON and CSV snapshot; update the static chart separately. **The live application never invokes that script.**
 
 ## Verification
 
