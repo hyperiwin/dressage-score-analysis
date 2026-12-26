@@ -114,19 +114,43 @@ with st.form('run_hierarchical'):
                             help='Weighting on pre-rounding marks for gait quality vs. common baseline on brilliance-sensitive movements.')
         x=st.number_input('Maximum absolute training x (marks)',min_value=.5,max_value=5.,value=2.5,step=.25,
                           help='Bounds random variables drawn for individual horse training and conditional movement training score contributions.')
-    with st.expander('Advanced parameters',expanded=False):
+    
+    with st.expander('Advanced parameters', expanded=False):
         st.caption('The statistical defaults are illustrative calibration assumptions.')
-        c3,c4=st.columns(2)
+        c3, c4 = st.columns(2)
+
         with c3:
-            sigma_m=st.number_input('Movement residual SD σₘ (marks)',min_value=.01,max_value=2.,value=.25,step=.01,
-                                    help='Beta residual concentration on conditional movement training; truncation can change the realized conditional SD.')
-            d_max=st.slider('Maximum training advantage shown (marks)',
-                            min_value=1.0,max_value=2.0,value=1.5,step=.1,
-                            help='Upper bound of the training advantage d on the win-comparison x-axis.')
+            sigma_h = st.number_input(
+                'Horse training SD σₕ (marks)',
+                min_value=0.01, max_value=2.0,
+                value=0.36, step=0.01,
+                help='Standard deviation of horse-level training across the population. '
+                     'Affects population score distributions and conditional-pair win probabilities.'
+            )
+
+            sigma_m = st.number_input(
+                'Movement residual SD σₘ (marks)',
+                min_value=0.01, max_value=2.0,
+                value=0.25, step=0.01,
+                help='Beta residual concentration; truncation can change '
+                     'the realized conditional SD.'
+            )
+
         with c4:
-            sigma_e=st.number_input('Judging error SD σₑ (marks)',min_value=.005,max_value=.30,value=.05,
-                                    step=.005,format='%.3f',
-                                    help='SD of independent, bounded judging error before rounding.')
+            sigma_e = st.number_input(
+                'Judging error SD σₑ (marks)',
+                min_value=0.005, max_value=0.30,
+                value=0.05, step=0.005, format='%.3f',
+                help='SD of independent, bounded judging error before rounding.'
+            )
+
+            d_max = st.slider(
+                'Maximum training advantage shown (marks)',
+                min_value=1.0, max_value=2.0,
+                value=1.5, step=0.1,
+                help='Upper bound of training advantage d on the win-comparison x-axis.'
+            )
+
         # The between-horse training SD is fixed at the reference calibration;
         # users adjust the two residual/error SDs only in this interface.
     submitted=st.form_submit_button('Run analysis',type='primary',use_container_width=True)
