@@ -15,15 +15,33 @@ st.write(
 )
 st.latex(r'B=\frac{\sum_j w_j c_j}{\sum_j w_j},\qquad c_j\in\{0,1\}')
 
+# Pedagogical progression through the standard USEF levels followed by FEI tests.
+# FEI Intermediate / age-specific pathways are not a strict single difficulty ranking;
+# this is a sensible display sequence, not a measured difficulty estimate.
+TEST_ORDER = [
+    'USEF Training 1', 'USEF Training 2', 'USEF Training 3',
+    'USEF First 1', 'USEF First 2', 'USEF First 3',
+    'USEF Second 1', 'USEF Second 2', 'USEF Second 3',
+    'USEF Third 1', 'USEF Third 2', 'USEF Third 3',
+    'USEF Fourth 1', 'USEF Fourth 2', 'USEF Fourth 3',
+    'FEI Prix St Georges', 'FEI Intermediate I',
+    'FEI Intermediate A', 'FEI Intermediate B', 'FEI Intermediate II',
+    'FEI Grand Prix 16-25', 'FEI Grand Prix', 'FEI Grand Prix Special',
+]
 table = pd.read_csv(DATA / 'brilliance_factors.csv')
-table = table.sort_values(['B', 'Test'], ascending=[True, True]).reset_index(drop=True)
+missing = set(table['Test']) - set(TEST_ORDER)
+if missing:
+    st.warning('New tests are not yet in the display order: ' + ', '.join(sorted(missing)))
+rank = {name: index for index, name in enumerate(TEST_ORDER)}
+table['_rank'] = table['Test'].map(rank).fillna(len(TEST_ORDER))
+table = table.sort_values(['_rank', 'Test']).drop(columns='_rank').reset_index(drop=True)
 
 def make_line_plot(frame: pd.DataFrame):
     fig, ax = plt.subplots(figsize=(12, 5.5), layout='constrained')
     x = range(len(frame))
     ax.plot(x, frame['B'], marker='o', linewidth=2)
     ax.set_title('Brilliance factor by test', loc='left', weight='bold')
-    ax.set_xlabel('Dressage test (ordered by increasing B)')
+    ax.set_xlabel('Dressage test (in approximate level / difficulty progression)')
     ax.set_ylabel('Brilliance factor B')
     ax.set_xticks(list(x))
     ax.set_xticklabels(frame['Test'], rotation=65, ha='right', fontsize=9)
@@ -34,7 +52,7 @@ def make_line_plot(frame: pd.DataFrame):
 
 fig = make_line_plot(table)
 st.pyplot(fig, width='stretch')
-st.caption('Tests are ordered from lowest to highest brilliance factor B.')
+st.caption('Tests follow the usual level progression, beginning with USEF Training 1; FEI Intermediate and age-group tests are not a strict total difficulty ranking.')
 
 display_table = table.copy()
 display_table['B (%)'] = (display_table['B'] * 100).round(2)
