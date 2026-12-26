@@ -1,292 +1,223 @@
-"""Numerical engine extracted from Dressage_Drive_Sweep.ipynb.
+"""Hierarchical dressage scoring model.
 
-The original model uses Beta CDF integration and exact convolution, not sampling.
-Rearrangement moves notebook-global parameters inside each analysis call while
-retaining the original analytical functions, formulas and validation checks.
+This is the December 2026 calibrated population/conditional-horse model.
+- Horse-level training is bounded symmetric Beta, with stated population SD.
+- Movement residual is a bounded mean-zero Beta conditional on horse training.
+- Judge-level error is independent symmetric Beta(-0.5, 0.5), with stated SD.
+- Marks are clipped to 0..10 and awarded in half-point increments.
+- All score probabilities are evaluated by quadrature and exact convolution;
+  no Monte Carlo error is introduced.
 """
+from __future__ import annotations
+
+from dataclasses import asdict, dataclass
+from functools import lru_cache
+import json
 from pathlib import Path
-from typing import Any
 
-DEFAULT_MANUAL_PMFS = {
-    "p6":  [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, .04,.16,.38,.26,.10,.06, 0,  0,  0, 0, 0],
-    "p7":  [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, .04,.16,.38,.26,.10,.06, 0,  0, 0, 0],
-    "p8":  [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, .04,.16,.38,.26,.10,.06, 0, 0, 0],
-    "p_N": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, .04,.16,.38,.26,.10,.06, 0,  0,  0, 0, 0],
-}
+import numpy as np
+from scipy.optimize import brentq
+from scipy.special import betainc, roots_jacobi, logsumexp
+
+ROOT = Path(__file__).resolve().parent
+DATA_FILE = ROOT / "data" / "test_definitions.json"
+MARKS = np.arange(21) / 2  # 0, 0.5, ..., 10
+ROUNDING_CUTS = MARKS[:-1] + 0.25
+GAIT_VALUES = (6.0, 6.5, 7.0, 7.5, 8.0)
+MATCHUPS = ((6.0, 7.0), (7.0, 8.0), (6.0, 8.0))
+SCORE_TARGETS = (60.0, 63.0, 70.0)
+CHANCE_TARGETS = (0.5, 0.9)
 
 
-def run_analysis(
-    *,
-    test: str,
-    book: str | Path,
-    model: str = "Beta",
-    z_0: float = 6.0,
-    r: float = 0.2,
-    gait_sensitivity: float = 0.5,
-    x: float = 2.0,
-    reference_tau: float = 0.0,
-    grid_step: float = 0.05,
-    kappa: float = 60.0,
-    error_sd: float = 0.05,
-    manual_pmfs: dict[str, list[float]] | None = None,
-    training_deltas: tuple[float, ...] = (0., .2, .4, .6, .8),
-    parity_only: bool = False,
-) -> dict[str, Any]:
-    """Compute all results for one independent user's scenario.
+@dataclass(frozen=True)
+class ModelParameters:
+    z0: float = 6.0
+    lam: float = 0.62
+    r: float = -0.14
+    x: float = 2.5
+    sigma_h: float = 0.36
+    sigma_m: float = 0.25
+    sigma_e: float = 0.05
 
-    Returns pure data (no figures, file-writing or Streamlit objects) so that
-    the results can be safely cached and reused across interface reruns.
-    """
-    import numpy as np
-    import pandas as pd
-    from scipy.special import betainc, roots_legendre, softmax
-    from scipy.optimize import brentq
-    from scipy.stats import wasserstein_distance
-    from functools import lru_cache
+    def validate(self) -> None:
+        vals = np.array(list(asdict(self).values()), dtype=float)
+        if not np.isfinite(vals).all():
+            raise ValueError("All model inputs must be finite.")
+        if not (0 <= self.z0 <= 10):
+            raise ValueError("The baseline z₀ must be between 0 and 10.")
+        if not (0 <= self.lam <= 2):
+            raise ValueError("Gait sensitivity λ must be between 0 and 2.")
+        if not (0 < self.x <= 5):
+            raise ValueError("The total training bound x must be between 0 and 5.")
+        if not (0 < self.sigma_h < self.x):
+            raise ValueError("Horse training SD σₕ must lie strictly between 0 and x.")
+        if not (0 < self.sigma_m < self.x):
+            raise ValueError("Movement training SD σₘ must lie strictly between 0 and x.")
+        if not (0 < self.sigma_e < .5):
+            raise ValueError("Judging error SD σₑ must lie strictly between 0 and 0.5.")
 
-    book = Path(book)
-    if not book.is_file():
-        raise FileNotFoundError(f"Missing test workbook: {book}")
-    if manual_pmfs is None:
-        manual_pmfs = DEFAULT_MANUAL_PMFS
-    p6, p7, p8, p_N = (manual_pmfs[k] for k in ("p6", "p7", "p8", "p_N"))
-    if not (np.isfinite(kappa) and kappa > 0 and np.isfinite(error_sd) and 0 < error_sd < .5):
-        raise ValueError("kappa must be positive and error_sd between 0 and 0.5")
-    if not (np.isfinite(grid_step) and grid_step > 0):
-        raise ValueError("grid_step must be a positive finite number")
-    # @title Compute the movement count and weighted brilliance proportion
-    from scipy.special import betainc, roots_legendre, softmax
-    from scipy.optimize import brentq
-    from scipy.stats import wasserstein_distance
-    from functools import lru_cache
-    import pandas as pd
+    def to_dict(self) -> dict:
+        return asdict(self)
 
-    def read_sheet(path, key):
-        df = pd.read_excel(path, sheet_name=key, usecols="A:D").dropna(how="all")
-        if list(df.columns) != ["Row","Movement","Coefficient","Brilliance"]:
-            raise ValueError("Restore the four column headers in the selected test.")
-        df.columns = ["row","movement","weight","c"]
-        if df.empty or df.isna().any().any() or df.movement.astype(str).str.strip().eq("").any():
-            raise ValueError("Check for missing marks, labels or coefficients.")
-        for col in ["row","weight","c"]:
-            df[col] = pd.to_numeric(df[col],errors="raise")
-        if sorted(df.row.tolist()) != list(range(1,len(df)+1)):
-            raise ValueError("Movement numbers must be unique and consecutive from 1.")
-        if not (df.weight.gt(0) & df.weight.mod(1).eq(0)).all() or not df.c.isin([0,1]).all():
-            raise ValueError("Use positive integer coefficients and 0 or 1 for brilliance.")
-        return df.astype({"row":int,"weight":int,"c":int}).set_index("row").sort_index()
 
-    name=test
-    sheet=read_sheet(book,test)
-    W=int(sheet.weight.sum())
-    B=float(sheet.weight@sheet.c/W)
-    N=len(sheet)
-    if not np.isfinite([x,reference_tau,grid_step]).all() or x<0 or grid_step<=0:
-        raise ValueError("Use finite inputs, a nonnegative adjustment bound and a positive grid step.")
-    if model not in ("Beta","Manual PMFs"): raise ValueError("Choose a model from the menu.")
-    if model=="Beta" and not (np.isfinite([z_0,r,gait_sensitivity]).all() and 0<=z_0<=10):
-        raise ValueError("Use a baseline between 0 and 10 and finite rider and sensitivity values.")
-    gaits=(6,7,8)
-    marks=np.arange(21)/2
-    kinds=sorted(set(sheet.c))
-    shares={c:float(sheet.loc[sheet.c==c,"weight"].sum()/W) for c in kinds}
-    scores=np.arange(20*W+1)*5/W
-    # @title Compute the half-point PMFs and feasible intervals
-    def beta_law(a,order):
-        lo,hi=max(-x,-a),min(x,10-a)
-        if lo>hi: raise ValueError(f"No training adjustment can bring baseline {a:g} into [0,10]. Increase x or revise the settings.")
-        cuts=marks[:-1]+.25-a
-        shape=(.25/error_sd**2-1)/2
-        nodes,weights=roots_legendre(order)
-        edges=np.unique(np.clip(np.r_[-.5,.5,0.,cuts-lo,cuts-hi],-.5,.5))
-        v=(nodes+1)/2
-        es,ws=[],[]
-        for left,right in zip(edges,edges[1:]):
-            for side in (1,-1):
-                e=(left if side==1 else right)+side*(right-left)/2*v**4
-                es.extend(e)
-                ws.extend(weights*(right-left)*v**3*np.maximum(0,1-4*e**2)**(shape-1))
-        weights=np.array(ws)/sum(ws)
-        if hi>lo:
-            q=np.clip((cuts[:,None]-np.array(es)-lo)/(hi-lo),0,1)
-            active=np.where((q>0)&(q<1))
-            base=(q==1).astype(float)@weights
-        @lru_cache(maxsize=20000)
-        def pmf(t):
-            if t<=lo or t>=hi:
-                cdf=betainc(shape,shape,np.clip(cuts-t+.5,0,1))
-            else:
-                vals=betainc(kappa*(t-lo)/(hi-lo),kappa*(hi-t)/(hi-lo),q[active])
-                cdf=base+np.bincount(active[0],weights=vals*weights[active[1]],minlength=20)
-            p=np.maximum(0,np.diff(np.r_[0,cdf,1]))
-            return p/p.sum()
-        return lo,hi,pmf
+@lru_cache(maxsize=1)
+def tests() -> dict:
+    return json.loads(DATA_FILE.read_text(encoding="utf-8"))
 
-    def manual_law(row,label):
-        p=np.asarray(row,dtype=float)
-        if p.shape!=(21,) or not np.isfinite(p).all() or min(p)<0 or abs(p.sum()-1)>1e-8:
-            raise ValueError(f"{label} requires exactly 21 finite nonnegative probabilities summing to 1. Received sum {p.sum():g}.")
-        p=p/p.sum()
-        keep=p>0
-        s=marks[keep]
-        logp=np.log(p[keep])
-        m=float(p@marks)
-        @lru_cache(maxsize=20000)
-        def pmf(t):
-            if t==0:return p.copy()
-            y=m+t
-            out=np.zeros_like(p)
-            if y<=s[0]+1e-13 or y>=s[-1]-1e-13:
-                out[np.argmin(abs(marks-y))]=1
-            else:
-                def tilted(k):return softmax(logp+k*(s-y))
-                k=brentq(lambda k:float(tilted(k)@s-y),-4096,4096,xtol=1e-13)
-                out[keep]=tilted(k)
-            return out
-        return max(-x,s[0]-m),min(x,s[-1]-m),pmf
 
-    def build(order=24):
-        laws={}
-        cache={}
-        for g in gaits:
-            for c in kinds:
-                if model=="Manual PMFs":
-                    row={6:p6,7:p7,8:p8}[g] if c else p_N
-                    laws[g,c]=manual_law(row,f"Gait {g}" if c else "Non-brilliance")
-                else:
-                    a=z_0+gait_sensitivity*c*(g-z_0)+r
-                    if a not in cache: cache[a]=beta_law(a,order)
-                    laws[g,c]=cache[a]
-        return laws
-    laws=build()
-    bounds={g:(max(laws[g,c][0] for c in kinds),min(laws[g,c][1] for c in kinds)) for g in gaits}
-    for g,(low,high) in bounds.items():
-        if low>high: raise ValueError(f"Gait {g} has no shared feasible training value across movement types. Check the settings.")
-    def expected(g,t,source=None):
-        if source is None: source=laws
-        return 10*sum(shares[c]*(source[g,c][2](float(t))@marks) for c in kinds)
-    def inverse(g,target):
-        lo,hi=bounds[g]
-        a,b=expected(g,lo),expected(g,hi)
-        if target<a-1e-10 or target>b+1e-10: return np.nan
-        if target<=a:return lo
-        if target>=b:return hi
-        return brentq(lambda t:expected(g,t)-target,lo,hi,xtol=1e-12)
-    def total(g,t):
-        probs={c:laws[g,c][2](float(t)) for c in kinds}
-        p=np.array([1.])
-        for w,c in zip(sheet.weight,sheet.c):
-            weighted=np.zeros(20*w+1)
-            weighted[::w]=probs[c]
-            p=np.convolve(p,weighted)
-        assert abs(p.sum()-1)<1e-10
-        return p/p.sum()
-    if parity_only:
-        # Efficient across-test parity: omit the sweep and its convolutions.
-        lo_ref, hi_ref = bounds[6]
-        chosen_tau = float(np.clip(reference_tau, lo_ref, hi_ref))
-        target = expected(6, chosen_tau)
-        matched = {g: float(inverse(g, target)) for g in (7, 8)}
-        return {
-            "test": test,
-            "B": B,
-            "N": N,
-            "W": W,
-            "tau6": chosen_tau,
-            "mean_pct": target,
-            "gap_7": chosen_tau - matched[7] if np.isfinite(matched[7]) else np.nan,
-            "gap_8": chosen_tau - matched[8] if np.isfinite(matched[8]) else np.nan,
-        }
+@lru_cache(maxsize=64)
+def _noise_rule(sigma_e: float, order: int = 28):
+    q = 1 / (8 * sigma_e * sigma_e) - .5
+    nodes, weights = roots_jacobi(order, q-1, q-1)
+    return nodes / 2, weights / sum(weights), q
 
-    # @title Sweep the feasible range and validate the solutions
-    ranges={g:tuple(expected(g,t) for t in bounds[g]) for g in gaits}
-    limits=[]
-    lo,hi=bounds[6]
-    focus=float(np.clip(reference_tau,lo,hi))
-    if focus!=reference_tau: print(f"Reference setting outside feasible range. Showing nearest feasible value {focus:g}.")
-    points=[lo,hi,focus,inverse(6,63)]
-    for g in gaits:
-        a,b=ranges[g]
-        start,end=max(a,ranges[6][0]),min(b,ranges[6][1])
-        left,right=(inverse(6,start),inverse(6,end)) if start<=end else (np.nan,np.nan)
-        limits.append([g,*bounds[g],a,b,left,right])
-        points.extend([left,right])
-        if lo<=0<=hi:points.append(0.)
-    limits=pd.DataFrame(limits,columns=["gait","min tau","max tau","min score","max score","first matching tau6","last matching tau6"])
-    regular=np.arange(np.ceil(lo/grid_step),np.floor(hi/grid_step)+1)*grid_step
-    grid=np.unique(np.clip(np.r_[regular,[v for v in points if np.isfinite(v)]],lo,hi))
-    grid=grid[np.r_[True,np.diff(grid)>1e-10]]
-    def metrics(p,ref):
-        m=float(p@scores)
-        var=float(p@(scores-m)**2)
-        skew=p@(scores-m)**3/var**1.5 if var>1e-16 else np.nan
-        return [m,var,skew,p[scores>63].sum(),5/W*np.abs(np.cumsum(p-ref)).sum()]
-    cols=["tau6","gait","matched","tau","training_disadvantage","mean_pct","variance_pp2","skewness","prob_gt_63","W1_vs6_pp"]
+
+@lru_cache(maxsize=64)
+def _horse_rule(x: float, sigma_h: float, order: int = 25):
+    concentration = (x / sigma_h)**2 - 1
+    shape = concentration / 2
+    nodes, weights = roots_jacobi(order, shape - 1, shape - 1)
+    return x * nodes, weights / sum(weights)
+
+
+class HierarchicalScoreModel:
+    def __init__(self, test: str, params: ModelParameters):
+        params.validate()
+        all_tests = tests()
+        if test not in all_tests:
+            raise ValueError(f"Unknown dressage test: {test}")
+        self.params = params
+        self.test = test
+        self.test_data = all_tests[test]
+        self.weight = int(self.test_data['total_weight'])
+        self.score_grid = 5 * np.arange(20*self.weight+1) / self.weight
+        self.epsilon, self.epsilon_weights, self.error_beta_shape = _noise_rule(params.sigma_e)
+        self.kappa_m = (params.x/params.sigma_m)**2 - 1
+        self.kappa_h = (params.x/params.sigma_h)**2 - 1
+        self._score_cache = {}
+        self._movement_cache = {}
+        self._movement_classes = [(int(m['weight']), int(m['brilliance'])) for m in self.test_data['movements']]
+
+    def pmf_movement(self, gait: float, training: float, c: int) -> np.ndarray:
+        """Awarded half-mark PMF conditional on a fixed horse-level training value."""
+        key = (float(gait), float(training), int(c))
+        if key in self._movement_cache:
+            return self._movement_cache[key]
+        p = self.params
+        if not -p.x - 1e-12 <= training <= p.x + 1e-12:
+            raise ValueError(f"Horse training t_h={training:.3f} is outside [-x,x].")
+        a = p.z0 + p.lam*c*(gait-p.z0) + p.r + training
+        left = max(-p.x-training, -a)
+        right = min(p.x-training, 10-a)
+        # At already infeasible pre-execution A, the residual is omitted.
+        # The judging error is still present, then clipped and half-mark rounded.
+        if not (0 < a < 10) or right <= left + 1e-13 or not(left < 0 < right):
+            cdf = betainc(self.error_beta_shape, self.error_beta_shape,
+                          np.clip(ROUNDING_CUTS - a + .5, 0, 1))
+        else:
+            mu = -left / (right-left)
+            alpha = self.kappa_m * mu
+            beta = self.kappa_m * (1-mu)
+            u = np.clip((ROUNDING_CUTS[:,None] - a - self.epsilon[None,:] - left)/(right-left), 0, 1)
+            cdf = betainc(alpha,beta,u) @ self.epsilon_weights
+        v = np.maximum(0.0, np.diff(np.r_[0.0, np.clip(cdf,0,1), 1.0]))
+        v /= v.sum()
+        self._movement_cache[key] = v
+        return v
+
+    def pmf_score(self, gait: float, training: float) -> np.ndarray:
+        """Distribution of scored test percentage at fixed g and t_h."""
+        key = (float(gait),float(training))
+        if key in self._score_cache:
+            return self._score_cache[key]
+        laws = {c: self.pmf_movement(gait, training, c) for _,c in self._movement_classes}
+        out = np.array([1.0])
+        for w,c in self._movement_classes:
+            expanded = np.zeros(20*w+1)
+            expanded[::w] = laws[c]
+            out = np.convolve(out,expanded)
+        out = np.maximum(0, out)
+        out /= sum(out)
+        self._score_cache[key] = out
+        return out
+
+    def score_chance(self, gait: float, training: float, target: float) -> float:
+        p=self.pmf_score(gait,training)
+        return float(p[self.score_grid + 1e-12 >= target].sum())
+
+    def required_training(self, gait: float, target: float, chance: float) -> float:
+        """t_h such that P(score >= target | g, t_h) = chance; NaN if infeasible."""
+        p = self.params
+        f=lambda t: self.score_chance(gait, float(t), target)-chance
+        left,right=f(-p.x),f(p.x)
+        if left > 0: return float(-p.x)  # target already exceeded at lowest training
+        if right < 0: return float('nan')  # no feasible training achieves probability
+        if abs(left)<1e-13: return float(-p.x)
+        if abs(right)<1e-13: return float(p.x)
+        return float(brentq(f,-p.x,p.x,xtol=2e-8))
+
+    def win_and_tie(self, lower: float, higher: float, advantage: float,
+                    pair_order: int = 16) -> tuple[float,float,float]:
+        """P(strict win), P(tie), P(loss) averaged over horse pairs with t_low-t_high=d.
+
+        The two horse training values have the same independent symmetric Beta
+        population prior, then the difference is conditioned to equal d.
+        Thus the conditional density of t_high is proportional to
+        f_h(t_high) * f_h(t_high+d), not fixed at t_high=0.
+        """
+        d=float(advantage)
+        x=self.params.x
+        if abs(d) >= 2*x:
+            raise ValueError("The training gap must lie within the possible [-2x,2x] range.")
+        shape=self.kappa_h/2
+        # Jacobi quadrature already includes factors (t+x)^(shape-1)
+        # and (x-d-t)^(shape-1) from the two paired Beta densities.
+        nodes, weights=roots_jacobi(pair_order,shape-1,shape-1)
+        lo=max(-x,-x-d)
+        hi=min(x,x-d)
+        t_high=lo+(nodes+1)*(hi-lo)/2
+        t_low=t_high+d
+        # Remaining factors: (x-t_high)^(shape-1) and
+        # (t_low+x)^(shape-1); normalize weights with log-sum-exp.
+        log_w=np.log(weights)+(shape-1)*(np.log(np.maximum(x-t_high,1e-300))
+                                      +np.log(np.maximum(t_low+x,1e-300)))
+        w=np.exp(log_w-logsumexp(log_w))
+        win=tie=0.0
+        for v,th,tl in zip(w,t_high,t_low):
+            a=self.pmf_score(lower,float(tl))
+            b=self.pmf_score(higher,float(th))
+            win+=float(v)*float(np.dot(a[1:],np.cumsum(b)[:-1]))
+            tie+=float(v)*float(a@b)
+        return win,tie,max(0.0,1.0-win-tie)
+
+    def population_score_pmf(self, gait: float, order: int=25) -> np.ndarray:
+        """Integrate over bounded symmetric Beta-distributed population horse training."""
+        offsets,weights=_horse_rule(self.params.x,self.params.sigma_h,order)
+        # Population training is centered at tau_g = 0 for each gait group.
+        return sum((w*self.pmf_score(gait,float(t)) for t,w in zip(offsets,weights)),np.zeros(len(self.score_grid)))
+
+
+def threshold_grid(model: HierarchicalScoreModel,
+                   gaits=GAIT_VALUES, targets=SCORE_TARGETS, chances=CHANCE_TARGETS):
+    return [dict(test=model.test,gait=g,score_pct=int(target),probability=chance,
+                 t_h=model.required_training(g,target,chance))
+            for g in gaits for target in targets for chance in chances]
+
+
+def wins_grid(model: HierarchicalScoreModel, d_max: float=1.5, d_step:float=.03):
+    ds=np.linspace(0,d_max,max(2,int(round(d_max/d_step))+1))
     rows=[]
-    max_error=0.
-    for i,t in enumerate(grid):
-        target=expected(6,t)
-        ref=total(6,t)
-        for g in gaits:
-            u=t if g==6 else inverse(g,target)
-            if not np.isfinite(u):
-                rows.append([t,g,False]+[np.nan]*7)
-                continue
-            p=ref if g==6 else total(g,u)
-            stats=metrics(p,ref)
-            max_error=max(max_error,abs(stats[0]-target))
-            if i%40==0:
-                assert abs(wasserstein_distance(scores,scores,p,ref)-stats[-1])<1e-9
-            rows.append([t,g,True,u,t-u,*stats])
-    assert max_error<1e-7
-    results=pd.DataFrame(rows,columns=cols)
-    if model=="Beta":
-        fine=build(48)
-        check=max(abs(expected(g,t)-expected(g,t,fine)) for g in gaits for t in np.linspace(*bounds[g],13))
-        assert check<1e-6
-
-    # @title Read the matched results and compare distributions
-    focus=grid[np.argmin(abs(grid-focus))]
-    detail=results[results.tau6==focus]
-    curves=pd.DataFrame({"score_pct":scores})
-    neutral=pd.DataFrame({"score_pct":scores})
-    for g in gaits:
-        if bounds[g][0]<=0<=bounds[g][1]:
-            neutral[f"gait_{g}"]=total(g,0)
-    for row in detail.itertuples():
-        if row.matched:curves[f"gait_{row.gait}"]=total(row.gait,row.tau)
+    for lo,hi in MATCHUPS:
+        for d in ds:
+            win,tie,loss=model.win_and_tie(lo,hi,float(d))
+            rows.append(dict(test=model.test,lower_gait=lo,higher_gait=hi,
+                             d=float(d),win=win,tie=tie,loss=loss))
+    return rows
 
 
-    # Additional density curves for selectable increments in training, at each gait.
-    offsets = {}
-    for gait in gaits:
-        offsets[gait] = {}
-        low, high = bounds[gait]
-        for delta in training_deltas:
-            tau = focus + float(delta)
-            if low - 1e-12 <= tau <= high + 1e-12:
-                offsets[gait][float(delta)] = total(gait, float(np.clip(tau, low, high)))
-
-    # Return only data; plotting is performed separately from numerical analysis.
-    settings = {
-        "test": test, "model": model, "z_0": z_0, "r": r,
-        "gait_sensitivity": gait_sensitivity, "x": x,
-        "reference_tau": float(focus), "requested_reference_tau": reference_tau,
-        "grid_step": grid_step, "kappa": kappa, "error_sd": error_sd,
-        "B": B, "movements": N, "total_weight": W,
-    }
-    if model == "Manual PMFs":
-        settings["manual_pmfs"] = {k: list(map(float, manual_pmfs[k])) for k in ("p6", "p7", "p8", "p_N")}
-    return {
-        "settings": settings,
-        "sheet": sheet,
-        "results": results,
-        "limits": limits,
-        "detail": detail,
-        "curves": curves,
-        "neutral": neutral,
-        "scores": scores,
-        "bounds": bounds,
-        "focus": focus,
-        "offsets": offsets,
-    }
+def win_crossing(model: HierarchicalScoreModel, lower:float, higher:float,
+                 probability:float, max_d:float=1.5):
+    f=lambda d: model.win_and_tie(lower,higher,d)[0]-probability
+    if f(0)>=0: return 0.0
+    if f(max_d)<0: return float('nan')
+    return float(brentq(f,0,max_d,xtol=1e-7))

@@ -1,65 +1,67 @@
-# Dressage Score Sensitivity Explorer
+# Dressage Score Stability Explorer — hierarchical model
 
-Streamlit interface for the model-based evaluation of gaits impact on test score.
+A three-page Streamlit application rebuilt from the December 25–26, 2026 **Dressage Score Notebook** analysis.
 
-## Model
+- **Analysis:** choose one of 23 dressage tests, optionally edit the statistical model in the Advanced parameters expander, and generate win-probability comparisons, 60/63/70 score thresholds (50% and 90% chance), and horse-population distributions.
+- **Model & parameters:** full hierarchical mathematical specification, restrictions, interpretation of every parameter, methods, and model limitations.
+- **Brilliance by test:** precomputed chart and CSV of the coefficient-weighted brilliance factor for every test. This page does **not** run a simulation or recalculate B.
 
-- Numbered movements only; no collectives, judge panels, or deductions.
-- Movement marks are assumed conditionally independent given gait quality and training.
-- Assumed scoring model for $j$th movement by horse $h$:  
-$Z_{hj} = z_0 + c_j(g-z_0) + r + t_h + t_{hj} + \varepsilon_j$ 
-where 
-  - $z_0$ is a base score,
-  - $c_j$ is 1 or 0 depending on whether the movement is considered a "brilliance" movement or not (i.e. gait quality is the base score),
-  - $g$ is the gait score for the horse,
-  - $r$ is the impact of the rider (assumed constant),
-  - $t_h$ is the base training quality for the horse and
-  - $t_{hj}$ is deviation from the base for the specific movement, and
-  - $\varepsilon_j$ is a small noise/error term.
-- Per horse per movement score: $S_{hj} = \frac{1}{2} round(2*clip(Z_{hj},0,10))$
-- Model parameters: $z_0$, $g$, $r$, and parameters associated with the models for the random variables (described below)
-- Random variables: $t_h$, $t_{hj}$, $\varepsilon_j$, described below
-- Beta distributions: 
-- Weighted score distributions come from exact discrete convolution; this is analytic, **not Monte Carlo**.
-- Solve for training adjustments using Brent's method [REF] to make the expected test scores equal.
-- This is an illustrative, unvalidated sensitivity model; it is not an official dressage scoring tool.
+The previous manual-PMF model and the old independent-movement engine have been removed. The app **does not connect to Colab or Google Drive**.
 
-The `Brilliance` classification and coefficients in `data/Dressage_Tests.xlsx` are explicit modeling choices. The input file's provenance, permitted redistribution and version should be checked and updated as needed to align with current tests and judging practices.
+## Publish on existing Streamlit Community Cloud
 
-## Launch locally
+1. Download and extract the project ZIP archive.
+2. In the existing GitHub `dressage-score-explorer` repository, replace root-level `app.py`, `dressage_model.py`, `dressage_plots.py`, and `requirements.txt`. Upload the new `pages/` and `data/` folders, plus the updated `tests/` and this README. Preserve directory paths.
+3. You can delete the old `data/Dressage_Tests.xlsx` from the deployed repository; the new app uses `data/test_definitions.json` and static `data/brilliance_factors.csv` and `.png`, not the workbook.
+4. In Streamlit Community Cloud, **Main file path = `app.py`**, branch = `main`, Python version = **3.12**. Existing deployments usually automatically redeploy after a push. If the app fails, consult **Manage app → Logs**.
+5. On the Analysis page, choose **FEI Prix St Georges** and click **Run analysis** to verify the calibration. The results should show ~0.589 marks for a 50% chance of a gait-6 horse beating a gait-7 horse, and ~1.170 marks for gait 6 beating gait 8; training thresholds for a gait-6 horse should include ~0.444 marks for a 50% chance of reaching 63%.
+6. Open the Model & parameters and Brilliance by test pages. Confirm 23 tests and B = 93.75% for Prix St Georges.
 
-Use Python 3.12 (or another current Python supported by Streamlit). In a terminal:
+No new GitHub, Proton, or Colab account is needed. The app serves all calculations from Python and static JSON/CSV stored in the repository. No credentials or external APIs are used.
+
+## Local development (optional)
 
 ```bash
 python -m venv .venv
-# Windows PowerShell:
-.venv\Scripts\Activate.ps1
-# macOS/Linux:
-# source .venv/bin/activate
-python -m pip install -r requirements.txt
-python -m streamlit run app.py
+# On Windows: .venv\Scripts\activate
+# On macOS/Linux: source .venv/bin/activate
+pip install -r requirements.txt
+python -m unittest discover -s tests -v
+streamlit run app.py
 ```
 
-Open the local URL shown in the terminal (usually `http://localhost:8501`).
+## Statistical definitions
 
-## Deploy on Streamlit Community Cloud
+The model uses one bounded symmetric Beta **horse-level training** effect across all movements, mean-zero truncated/feasible Beta **movement residuals**, independent bounded symmetric Beta judging error, half-point awarded marks, and coefficient-weighted test scoring.
 
-1. Put the contents of this folder at the root of a GitHub repository.
-2. Log into https://share.streamlit.io and connect your GitHub account.
-3. Choose **Create app → Yup, I have an app**.
-4. Select the repository, branch `main`, and entrypoint `app.py`.
-5. Choose Python 3.12 and click **Deploy**.
-6. In **Settings → Sharing**, choose public or private visibility.
-7. Test on a separate browser/device. Changes committed to `main` redeploy automatically.
+The **win probability** is a conditional-pair computation: independently draw two horse-level training values from their population distributions, *condition on their difference* `d = t_lower - t_higher`, and integrate their strict win/tie/loss probabilities over the resulting pair distribution. The higher-gait horse is **not fixed at 0**. The win panel displays `d ∈ [0,1.5]` at default settings; comparisons 6–7 and 7–8 nearly coincide.
 
-If you want a public website with a private source repo, use Streamlit's private GitHub repository permissions and set the app's visibility to public. Consult current Streamlit Community Cloud limits.
+The **score threshold** conditions on one fixed horse-level training effect; it inverts `P(score ≥ T | gait, t_h)` for T = 60, 63, 70 and target probabilities 0.5 and 0.9. The **population distribution** averages fixed-training score distributions over the Beta horse-level population. These are distinct quantities. 
 
-## Reproducing the reference calculations
+No Monte Carlo sampling is required; the app evaluates movement probabilities with Gauss–Jacobi quadrature, uses exact weighted discrete convolution for total scores, and quadrature over the horse-level effect/pairs.
 
-Keep the Colab notebook separately as a validation reference. The migrated numerical functions in `dressage_model.py` were extracted from `Dressage_Drive_Sweep.ipynb` without changing the underlying probability formulas; compare means, variances, parity gaps and probability vectors before extending the public model.
+Default parameters: `z0=6`, `lam=.62`, `r=-.14`, `x=2.5`, `sigma_h=.36`, `sigma_m=.25`, `sigma_e=.05`; `tau_6=tau_7=tau_8=0` for population centers. The additional `a` adjustment is **not used**.
 
-Each download ZIP contains scenario settings, workbook SHA-256 fingerprint, CSVs, and PNG plots. No user's data or settings are saved permanently by the app itself.
+**Limits:** This is an illustrative, assumption-driven scoring model, not a verified model of actual competition results. Scores include numbered movements only; no collectives, penalties, freestyles, or multiple-judge scoring. The movement classification is not an empirical law.
 
-## Limitations
+## Files
 
-The added **Training offsets** plot sets `tau = tau_reference + delta` within each gait. It is not a training gap between gaits. The **Parity by test** tab computes equal-mean training gaps across the 23 test sheets on demand. Future work: parameterize training-gap distributions from other notebooks.
+```
+app.py                         # Entrypoint and multipage navigation
+pages/analysis.py              # Inputs, analysis, plots, export
+pages/model.py                 # Equation-level documentation
+pages/brilliance.py            # Precomputed reference display
+dressage_model.py              # Hierarchical probability engine
+dressage_plots.py              # Plotting functions
+data/test_definitions.json     # Snapshot of movement coefficients and classifications
+data/brilliance_factors.csv    # B for each test, generated ONCE
+data/brilliance_factors.png    # Static B chart, generated ONCE
+tests/test_model.py            # Regression tests against last notebook
+build_static_data_once.py      # Optional OFFLINE-only script; not imported in app
+```
+
+The reference workbook `Dressage_Tests.xlsx` is deliberately not included in the deployment ZIP to minimize unnecessary exposure of workbook metadata and to avoid runtime spreadsheet dependencies. If you later want to update the static definitions, place that workbook at `source_workbook/Dressage_Tests.xlsx` in a separate working copy and run `python build_static_data_once.py` in an environment with `artifact_tool` installed. This updates the JSON and CSV snapshot; update the static chart separately. **The live application never invokes that script.**
+
+## Verification
+
+Seven automated tests cover probability normalization, 23 test definitions and brilliance weights, calibrated PSG score thresholds, conditional-pair win/tie probabilities from `Calibrated_Wins.csv`, 50%/90% crossings, influence of sigma_h, and invalid parameters. Numerical tests have been run locally. Streamlit itself is not installed in the artifact-building environment, so live browser UI testing must be completed when deployed.
