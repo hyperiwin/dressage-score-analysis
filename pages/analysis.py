@@ -158,7 +158,7 @@ with st.form('run_hierarchical'):
 if submitted:
     st.session_state.pop("last_analysis",None)
     params=ModelParameters(z0=z0,lam=lam,r=r,x=x,
-                           sigma_h=ModelParameters().sigma_h,
+                           sigma_h=sigma_h,
                            sigma_m=sigma_m,sigma_e=sigma_e)
     try:
         params.validate()
