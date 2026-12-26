@@ -190,7 +190,7 @@ class HierarchicalScoreModel:
             tie+=float(v)*float(a@b)
         return win,tie,max(0.0,1.0-win-tie)
 
-    def population_score_pmf(self, gait: float, order: int=25) -> np.ndarray:
+    def population_score_pmf(self, gait: float, order: int=151) -> np.ndarray:
         """Integrate over bounded symmetric Beta-distributed population horse training."""
         offsets,weights=_horse_rule(self.params.x,self.params.sigma_h,order)
         # Population training is centered at tau_g = 0 for each gait group.
