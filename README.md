@@ -1,4 +1,4 @@
-# Dressage Score Stability Explorer — hierarchical model
+# Dressage Score Sensitivity Explorer — hierarchical model
 
 A three-page Streamlit application rebuilt from the December 25–26, 2026 **Dressage Score Notebook** analysis.
 
@@ -6,18 +6,13 @@ A three-page Streamlit application rebuilt from the December 25–26, 2026 **Dre
 - **Model & parameters:** full hierarchical mathematical specification, restrictions, interpretation of every parameter, methods, and model limitations.
 - **Brilliance by test:** precomputed chart and CSV of the coefficient-weighted brilliance factor for every test. This page does **not** run a simulation or recalculate B.
 
-The previous manual-PMF model and the old independent-movement engine have been removed. The app **does not connect to Colab or Google Drive**.
 
-## Publish on existing Streamlit Community Cloud
+## Usage on existing Streamlit Community Cloud
 
-1. Download and extract the project ZIP archive.
-2. In the existing GitHub `dressage-score-explorer` repository, replace root-level `app.py`, `dressage_model.py`, `dressage_plots.py`, and `requirements.txt`. Upload the new `pages/` and `data/` folders, plus the updated `tests/` and this README. Preserve directory paths.
-3. You can delete the old `data/Dressage_Tests.xlsx` from the deployed repository; the new app uses `data/test_definitions.json` and static `data/brilliance_factors.csv` and `.png`, not the workbook.
-4. In Streamlit Community Cloud, **Main file path = `app.py`**, branch = `main`, Python version = **3.12**. Existing deployments usually automatically redeploy after a push. If the app fails, consult **Manage app → Logs**.
-5. On the Analysis page, choose **FEI Prix St Georges** and click **Run analysis** to verify the calibration. The results should show ~0.589 marks for a 50% chance of a gait-6 horse beating a gait-7 horse, and ~1.170 marks for gait 6 beating gait 8; training thresholds for a gait-6 horse should include ~0.444 marks for a 50% chance of reaching 63%.
-6. Open the Model & parameters and Brilliance by test pages. Confirm 23 tests and B = 93.75% for Prix St Georges.
-
-No new GitHub, Proton, or Colab account is needed. The app serves all calculations from Python and static JSON/CSV stored in the repository. No credentials or external APIs are used.
+1. Navigate to https://nkmsqep98shwqvafztdt9v.streamlit.app/
+2. On the Analysis page, choose desired test, set parameters and click **Run analysis** to verify the calibration.
+3. The results with default parameters should show ~0.589 marks for a 50% chance of a gait-6 horse beating a gait-7 horse, and ~1.170 marks for gait 6 beating gait 8; training thresholds for a gait-6 horse should include ~0.444 marks for a 50% chance of reaching 63%.
+4. Open the Model & parameters and Brilliance by test pages to learn about the model used in the analysis.
 
 ## Local development (optional)
 
@@ -32,15 +27,23 @@ streamlit run app.py
 
 ## Statistical definitions
 
-The model uses one bounded symmetric Beta **horse-level training** effect across all movements, mean-zero truncated/feasible Beta **movement residuals**, independent bounded symmetric Beta judging error, half-point awarded marks, and coefficient-weighted test scoring.
+The model uses for each horse one bounded symmetric Beta distributed **horse-level training** effect across all movements, mean-zero truncated/feasible Beta distributed **movement residuals**, independent bounded symmetric Beta distributed judging error, half-point awarded marks, and coefficient-weighted test scoring of movements only --- no collective remarks are used in the analysis.
 
-The **win probability** is a conditional-pair computation: independently draw two horse-level training values from their population distributions, *condition on their difference* `d = t_lower - t_higher`, and integrate their strict win/tie/loss probabilities over the resulting pair distribution. The higher-gait horse is **not fixed at 0**. The win panel displays `d ∈ [0,1.5]` at default settings; comparisons 6–7 and 7–8 nearly coincide.
+The **win probability** is a conditional-pair computation: independently draw two horse-level training values from their population distributions, *condition on their difference* `d = t_lower - t_higher`, and integrate their strict win/tie/loss probabilities over the resulting pair distribution. The higher-gait horse is **not fixed at 0**. The win panel displays `d ∈ [0,1.5]` at default settings; comparisons g = 6 vs. 7 and g=7 vs. 8 are nearly coincide so only g = 6 vs. 7 is shown.
 
 The **score threshold** conditions on one fixed horse-level training effect; it inverts `P(score ≥ T | gait, t_h)` for T = 60, 63, 70 and target probabilities 0.5 and 0.9. The **population distribution** averages fixed-training score distributions over the Beta horse-level population. These are distinct quantities. 
 
-No Monte Carlo sampling is required; the app evaluates movement probabilities with Gauss–Jacobi quadrature, uses exact weighted discrete convolution for total scores, and quadrature over the horse-level effect/pairs.
+No Monte Carlo sampling is required because parametric distributions are assumed for the score model; the app evaluates movement probabilities with Gauss–Jacobi quadrature, uses exact weighted discrete convolution for total scores, and quadrature over the horse-level effect/pairs.
 
-Default parameters: `z0=6`, `lam=.62`, `r=-.14`, `x=2.5`, `sigma_h=.36`, `sigma_m=.25`, `sigma_e=.05`; `tau_6=tau_7=tau_8=0` for population centers. The additional `a` adjustment is **not used**.
+Default parameters and justifications: 
+- `z0=6`: A score of 6 is "satisfactory" per judging criteria.
+-  `\lambda=.62`: A half point increase in gait score correlates to a 3 pp test score improvement ([Data Driven Dressage]( https://datadrivendressage.substack.com/p/the-collective-marks-part-1-i-looked)) Though these 
+-   `r=-.14`: Assume a slightly negative rider impact since the rider collective generally won't exceed the gait score.
+-   `x=2.5`: The score adjustment from gait score in practice is generally not more than 2 points either direction.
+-   `sigma_h=.36`: Standard deviation on horse training adjustment (population). Two standard deviations won't change movement scores more than 0.72 marks.
+-   `sigma_m=.25`: Standard deviation on per movement horse training adjustments, conditioned on training adjustment (per horse). Two standard deviations won't change the score for an individual horse on an individual movement more than 0.5 marks.
+-   `sigma_e=.05`: Standard deviation on residual noise/error can push scores over/under 0.5 mark thresholds and adds realizable variability due to factors not accounted for by other terms in the model.
+**Note:** The random variables in the model are mean 0 and follow Beta distributions defined by the standard deviations above. 
 
 **Limits:** This is an illustrative, assumption-driven scoring model, not a verified model of actual competition results. Scores include numbered movements only; no collectives, penalties, freestyles, or multiple-judge scoring. The movement classification is not an empirical law.
 
