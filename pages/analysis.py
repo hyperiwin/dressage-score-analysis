@@ -14,7 +14,7 @@ from dressage_model import (
 )
 from dressage_plots import plot_population, plot_thresholds, plot_wins
 
-VERSION = "hierarchical-1.0.0"
+VERSION = "hierarchical-1.2.0"
 
 
 @st.cache_data(show_spinner=False,max_entries=12,ttl=3600)
@@ -27,17 +27,26 @@ def analyze(test: str, params: ModelParameters, d_max: float) -> dict:
              d=win_crossing(model,lo,hi,chance,max_d=d_max))
         for lo,hi in MATCHUPS for chance in (.5,.9)
     ])
+    # Evaluate these probabilities directly, even if a particular value does
+    # not fall on the line plot's grid. Keep ties and losses for download.
+    fixed_points=pd.DataFrame([
+        dict(test=test,lower_gait=lo,higher_gait=hi,d=d,
+             win=values[0],tie=values[1],loss=values[2])
+        for lo,hi in ((6.,7.),(6.,8.))
+        for d in (.5,1.0)
+        for values in (model.win_and_tie(lo,hi,d),)
+    ])
     thresholds=pd.DataFrame(threshold_grid(model))
     pmfs={g:model.population_score_pmf(g) for g in (6.,7.,8.)}
     population=pd.DataFrame({'score_pct':model.score_grid,
                              **{f'gait_{g:g}':pmfs[g] for g in pmfs}})
     images={
-        'win_probabilities.png':plot_wins(wins,crossings,test,model.test_data['B'],d_max),
+        'win_probabilities.png':plot_wins(wins,crossings,test,model.test_data['B'],d_max,fixed_points=fixed_points),
         'training_thresholds.png':plot_thresholds(thresholds,test,model.test_data['B']),
         'population_distributions.png':plot_population(model.score_grid,pmfs,test,model.test_data['B']),
     }
     return {'test':test,'settings':asdict(params), 'test_data':model.test_data,
-            'd_max':d_max, 'wins':wins,'crossings':crossings,
+            'd_max':d_max, 'wins':wins,'crossings':crossings,'fixed_points':fixed_points,
             'thresholds':thresholds,'population':population,'images':images}
 
 
@@ -58,6 +67,7 @@ def downloadable_zip(result: dict) -> bytes:
         z.writestr('scenario.json',json.dumps(details,indent=2,allow_nan=False))
         for fname,key in [('win_probabilities.csv','wins'),
                           ('win_crossings.csv','crossings'),
+                          ('fixed_training_advantage_probabilities.csv','fixed_points'),
                           ('training_thresholds.csv','thresholds'),
                           ('population_scores.csv','population')]:
             z.writestr(fname,result[key].to_csv(index=False))
@@ -78,49 +88,54 @@ st.write('Explore how a horse’s natural movement quality and training can affe
 st.caption('Research sensitivity analysis · Numbered movements only · Not a prediction of official results')
 
 st.subheader('1 · Choose a test and assumptions')
-st.markdown('''**What you control:** Choose a dressage test. To experiment with different assumptions, open
-**Advanced parameters**. The starting values reproduce the calibrated example from the most recent Dressage Score Notebook.
+st.markdown('''Select a dressage test and adjust the assumptions below. All values are measured in **marks** unless noted otherwise.
 
-- **Gait sensitivity (λ)** determines how strongly natural gait quality affects movements classified as brilliance-sensitive.
-- **Rider contribution (r)** changes the expected mark uniformly; negative values are permitted.
-- **Horse training** is a characteristic of each horse shared across its movements. Movement execution and judging add further variation.
+- **Common baseline (z₀):** reference mark before the contributions from gait, rider, and training.
+- **Gait sensitivity (λ):** how much one gait point adds to brilliance-sensitive movements before rounding.
+- **Rider contribution (r):** a uniform change to the expected mark; it can be negative.
+- **Maximum absolute training (x):** the bound on the horse's training effect and its combined movement training adjustment.
 
-See the **Model & parameters** page in the left navigation for the complete probability model and parameter definitions.''')
+For the equations and distribution assumptions, see **Model & parameters** in the left navigation.
+''')
 
 all_tests=list(tests())
 start=all_tests.index('FEI Prix St Georges') if 'FEI Prix St Georges' in all_tests else 0
 with st.form('run_hierarchical'):
     test=st.selectbox('Dressage test',all_tests,index=start,
                       help='Movement coefficients and brilliance classifications come from the saved test definitions.')
-    d_max=st.slider('Maximum training advantage shown in win comparison, d (marks)',
-                    min_value=.5,max_value=2.0,value=1.5,step=.1,
-                    help='Positive d means the lower-gait horse receives more horse-level training than its opponent.')
-    with st.expander('Advanced parameters — change the statistical assumptions',expanded=False):
-        st.caption('The defaults are calibrated research assumptions, not established dressage population estimates.')
-        c1,c2=st.columns(2)
-        with c1:
-            z0=st.number_input('Common baseline z₀ (marks)',min_value=0.,max_value=10.,value=6.,step=.1,
-                               help='Starting expected mark when no gait advantage, rider contribution, or training is added.')
-            lam=st.number_input('Gait sensitivity λ',min_value=0.,max_value=2.,value=.62,step=.02,
-                               help='Increment in a brilliance movement per additional gait point before rounding.')
-            r=st.number_input('Rider contribution r (marks)',min_value=-3.,max_value=3.,value=-.14,step=.02,
-                              help='Common shift applied to every movement; may be negative.')
-            x=st.number_input('Maximum absolute horse/total training x (marks)',min_value=.25,max_value=5.,value=2.5,step=.25,
-                              help='Bounds horse-level training and the combined horse-plus-movement adjustment.')
-        with c2:
-            sigma_h=st.number_input('Horse training population SD σₕ (marks)',min_value=.01,max_value=2.,value=.36,step=.01,
-                                    help='Variation across horses; affects population curves and conditional-pair win calculations, but not fixed-training thresholds.')
-            sigma_m=st.number_input('Movement residual SD parameter σₘ (marks)',min_value=.01,max_value=2.,value=.25,step=.01,
-                                    help='Calibrates the mean-zero within-horse Beta residual; actual conditional variance depends on truncation.')
-            sigma_e=st.number_input('Judging error SD σₑ (marks)',min_value=.005,max_value=.30,value=.05,step=.005,format='%.3f',
-                                    help='Sets the variance of an independent bounded symmetric Beta judging error.')
-        st.caption('Population training is centered at τ₆ = τ₇ = τ₈ = 0. Win probability averages over independent horse pairs conditional on lower minus higher training = d.')
+    c1,c2=st.columns(2)
+    with c1:
+        z0=st.number_input('Common baseline z₀ (marks)',min_value=0.,max_value=10.,value=6.,step=.1,
+                           help='Reference mark before any gait sensitivity, rider or training contribution.')
+        r=st.number_input('Rider contribution r (marks)',min_value=-3.,max_value=3.,value=-.14,step=.02,
+                          help='Uniform change applied to every movement; can be negative.')
+    with c2:
+        lam=st.number_input('Gait sensitivity λ',min_value=0.,max_value=2.,value=.62,step=.02,
+                            help='Additional pre-rounding marks for each gait point on brilliance-sensitive movements.')
+        x=st.number_input('Maximum absolute training x (marks)',min_value=.5,max_value=5.,value=2.5,step=.25,
+                          help='Bounds horse training and combined horse-plus-movement training.')
+    with st.expander('Advanced parameters',expanded=False):
+        st.caption('The statistical defaults are illustrative calibration assumptions.')
+        c3,c4=st.columns(2)
+        with c3:
+            sigma_m=st.number_input('Movement residual SD σₘ (marks)',min_value=.01,max_value=2.,value=.25,step=.01,
+                                    help='Beta residual concentration; truncation can change the realized conditional SD.')
+            d_max=st.slider('Maximum training advantage shown (marks)',
+                            min_value=1.0,max_value=2.0,value=1.5,step=.1,
+                            help='Upper bound of the training advantage d on the win-comparison x-axis.')
+        with c4:
+            sigma_e=st.number_input('Judging error SD σₑ (marks)',min_value=.005,max_value=.30,value=.05,
+                                    step=.005,format='%.3f',
+                                    help='SD of independent, bounded judging error before rounding.')
+        # The between-horse training SD is fixed at the reference calibration;
+        # users adjust the two residual/error SDs only in this interface.
     submitted=st.form_submit_button('Run analysis',type='primary',use_container_width=True)
 
 if submitted:
     st.session_state.pop("last_analysis",None)
     params=ModelParameters(z0=z0,lam=lam,r=r,x=x,
-                           sigma_h=sigma_h,sigma_m=sigma_m,sigma_e=sigma_e)
+                           sigma_h=ModelParameters().sigma_h,
+                           sigma_m=sigma_m,sigma_e=sigma_e)
     try:
         params.validate()
         with st.spinner('Computing conditional wins, training thresholds and population distributions…'):
@@ -138,22 +153,31 @@ if a['test'] != test and not submitted:
     st.info(f'Results below are for the last run: **{a["test"]}**. Click Run analysis to update them.')
 
 st.divider()
-st.subheader('2 · Results for the selected dressage test')
-s1,s2,s3,s4=st.columns(4)
-s1.metric('Selected test',a['test'])
-s2.metric('Numbered movements',a['test_data']['movement_count'])
-s3.metric('Weighted brilliance factor B',f'{a["test_data"]["B"]:.2%}')
-s4.metric('Coefficient total',a['test_data']['total_weight'])
+st.subheader(f'2 · Results — {a["test"]}')
+st.metric('Weighted brilliance factor B',f'{a["test_data"]["B"]:.2%}')
+st.caption('See Brilliance by test for movement counts and coefficient totals.')
 
 st.markdown('#### A. Probability of winning')
-st.write('**Read the x-axis:** the horse with lower gait quality receives *d* additional marks of horse-level '
-         'training relative to its opponent at neutral training. **Read the y-axis:** the probability '
+st.write('**Compare gait 6 vs. gait 7 and gait 6 vs. gait 8:** the horse with lower gait quality receives *d* additional marks of horse-level '
+         'training relative to its opponent. **Read the y-axis:** the probability '
          'that the lower-gait horse achieves a strictly higher total test score, averaging over pairs '
          'of horses *conditional on that gap*. A crossing at 50% indicates approximate parity in winning chances; '
-         'a crossing at 90% indicates a substantial advantage. Ties are reported separately.')
+         'a crossing at 90% indicates a substantial advantage. Dashed vertical guides mark 0.5 and 1.0 mark training advantages. Ties are reported separately.')
 st.image(a['images']['win_probabilities.png'],width='stretch')
+st.caption('Filled dots mark 50% winning probability; open circles mark 90%. '
+           'The four white diamonds mark strict-win probabilities at exactly 0.5 and 1.0 training marks. '
+           'The table on the right of the chart shows their probabilities; crossing labels give training advantages.')
+st.write('**Win probabilities at fixed training advantages**')
+fixed_table=a['fixed_points'].copy()
+fixed_table['Comparison']=fixed_table.apply(
+    lambda row: f'Gait {row.lower_gait:g} vs. gait {row.higher_gait:g}',axis=1)
+fixed_table['Training advantage (marks)']=fixed_table['d']
+fixed_table['Win probability']=fixed_table['win'].map(lambda p:f'{p:.1%}')
+st.dataframe(fixed_table[['Comparison','Training advantage (marks)','Win probability']],
+             hide_index=True,width='stretch')
 with st.expander('Exact win thresholds and ties'):
     st.dataframe(a['crossings'].round(5),hide_index=True,width='stretch')
+    st.dataframe(a['fixed_points'].round(7),hide_index=True,width='stretch')
     st.dataframe(a['wins'].round(5),hide_index=True,width='stretch')
 
 st.markdown('#### B. Horse training required to score 60%, 63% or 70%')
@@ -165,13 +189,10 @@ with st.expander('Numerical training thresholds'):
     st.dataframe(a['thresholds'].round(5),hide_index=True,width='stretch')
 
 st.markdown('#### C. Population score distributions')
-st.write('Unlike the comparisons above, these distributions integrate over horse-level training '
-         'variation within each gait group, with population center τ_g = 0. '
-         'The σₕ parameter changes this panel and the conditional-pair win comparison, but not the fixed-training score-threshold panel.')
+st.write('The curves show the calculated probability at each attainable test score. '
+         'No KDE or smoothing bandwidth is used; higher-accuracy integration eliminates the previous numerical jaggedness.')
 st.image(a['images']['population_distributions.png'],width='stretch')
 
-with st.expander('Selected test: scoring movements and brilliance classification'):
-    st.dataframe(pd.DataFrame(a['test_data']['movements']),hide_index=True,width='stretch')
 
 st.download_button('Download numerical results, plots, and parameters (ZIP)',
                    data=downloadable_zip(a),file_name='Dressage_hierarchical_results.zip',
