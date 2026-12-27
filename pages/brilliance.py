@@ -10,8 +10,10 @@ DATA = ROOT / 'data'
 st.title('Brilliance factors by dressage test')
 st.write(
     'The brilliance factor **B** is the coefficient-weighted share of numbered movements '
-    'classified as brilliance-sensitive in each test. It is a **static reference table**, '
-    'not a calculation rerun for each analysis or visitor.'
+    'classified as brilliance-sensitive in each test. Results are displayed as a static reference table. '
+    'Non-brilliance movements are reinback, turn on the haunches, walk pirouette, and free walk, receiving c_j = 1. '
+    'All other movements are modeled as gait sensitive brilliance movements with c_j=1. Weights w_j are movement '
+    'coefficients as they appear in the evaluated dressage tests.'
 )
 st.latex(r'B=\frac{\sum_j w_j c_j}{\sum_j w_j},\qquad c_j\in\{0,1\}')
 
@@ -65,9 +67,8 @@ st.download_button(
     mime='text/csv'
 )
 st.caption(
-    'Static snapshot from Dressage_Tests.xlsx, indexed 20 December 2026. '
-    'USEF test definitions use the 2027 cycle and the FEI tests use the '
-    'historical sheets documented in the source workbook. '
-    'Movement classifications are modeling assumptions. '
-    'Revising those assumptions requires an explicit offline update of the static files.'
+    'Brilliance factors derived from static snapshot of dressage tests (source repo: data/Dressage_Tests.xlsx), indexed 20 December 2026. '
+    'USEF test definitions use the 2027 cycle and the FEI tests use the 2022 FEI score sheets. '
+    'Movement classifications of brilliance vs. non-brilliance are modeling assumptions. '
+    'Revising those assumptions or updating the tests requires an offline update of the static files.'
 )
