@@ -26,7 +26,6 @@ items=[
 ('σₕ','0.36','SD of horse-level training across the population','Changes population distributions and win comparisons averaged over pairs at a fixed training gap d; not fixed-tₕ thresholds.'),
 ('σₘ','0.25','Nominal SD setting of movement residual variation','Determines the Beta concentration; truncation changes the realized conditional variance.'),
 ('σₑ','0.05','SD of independent judging error before rounding','Error is bounded to ±0.5 by construction.'),
-('τ₆, τ₇, τ₈','0','Centers of horse-level training for gait groups 6, 7 and 8','Held at zero in this version of the population model.'),
 ('d','0–1.5','Training advantage on the matchup x-axis','The training difference d = tₕ,lower − tₕ,higher is fixed; the pair is averaged over the conditional population distribution.'),
 ('B','Depends on test','Coefficient-weighted fraction of brilliance-sensitive movements','Fixed for each test by the saved classification; displayed on the Brilliance by test page.'),
 ]
