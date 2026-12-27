@@ -4,14 +4,16 @@ import streamlit as st
 
 st.title('Hierarchical model & parameter definitions')
 st.write('This is the model used by the Analysis page. The distinction between a persistent '
-         '**horse-level training effect** and independent **movement execution effects** '
-         'is essential: movements from the same horse are not independent after averaging over horses.')
+         '**individual training effect** (horse-level random variable t_h for "training quality") and independent **movement execution effects** (horse-conditional movement-level random variable t_hj) '
+         'is essential: movement scores from the same horse are independent conditional on the individual training quality, but marginally dependent through this shared variable. '
+         'In practice, this means that among horses with equivalent gaits and riders, a horse with higher score for one movement is more likely to receive a high score for another movement. '
+         'The "movement execution effect" t_hj provides the independent random variability due to maturity of the training of the particular movement relative to others in the test.')
 
 st.subheader('1 · Terms and model equation')
-st.latex(r'A_{hj}=z_0+\lambda c_j(g_h-z_0)+r+t_h')
-st.latex(r'Z_{hj}=A_{hj}+t_{hj}+\varepsilon_{hj}')
-st.latex(r'M_{hj}=\tfrac12\operatorname{round}\!\left(2\,\operatorname{clip}(Z_{hj},0,10)\right)')
-st.latex(r'P_h=\frac{10}{W}\sum_j w_j M_{hj},\qquad W=\sum_j w_j')
+st.latex(r'\mathrm{Gait,\; rider,\; and\; individual\; training\; model:}\; A_{hj}=z_0+\lambda c_j(g_h-z_0)+r+t_h')
+st.latex(r'\mathrm{Movement\; variability\; model:}\; Z_{hj}=A_{hj}+t_{hj}+\varepsilon_{hj}')
+st.latex(r'\mathrm{Movement\; score\; calculation:}\; M_{hj}=\tfrac12\operatorname{round}\!\left(2\,\operatorname{clip}(Z_{hj},0,10)\right)')
+st.latex(r'\mathrm{Total\; weighted\; movement\; percentage:}\; P_h=\frac{10}{W}\sum_j w_j M_{hj},\qquad W=\sum_j w_j')
 st.write('A horse has a gait-quality value **g**, one horse training effect **tₕ**, and '
          'a score for each numbered test movement **j**. Each movement has a coefficient '
          '**wⱼ** and brilliance indicator **cⱼ ∈ {0,1}**. The awarded half-mark is **Mₕⱼ**; '
