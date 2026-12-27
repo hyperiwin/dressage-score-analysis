@@ -84,7 +84,8 @@ def downloadable_zip(result: dict) -> bytes:
 
 st.title('Model-based Dressage Score Analysis')
 st.write('Explore the relative impact of gait quality, training, and rider influence can affect dressage scores '
-         'under a **hierarchical model** for training distributions with separate population-level (horse) and individual (movement) variation.')
+         'under a **hierarchical model** for training distributions with separate population-level (horse) and individual (movement) variation. '
+         '**AI Use Disclaimer**: Streamlit interface, modeling, numerical integration, and plotting code co-developed with ChatGPT. Model definition and parameter selection primarily performed by the author with verification tests and tuning facilitated by ChatGPT. This model and interface are a work in progress and are continuing to be evaluated by the author for correctness and relevance (26-Dec-26).')
 st.caption('Research analysis · Numbered movements only · Not a prediction of official results')
 
 st.subheader('1 · Choose a test and assumptions')
@@ -178,19 +179,20 @@ if a['test'] != test and not submitted:
 
 st.divider()
 st.subheader(f'2 · Results — {a["test"]}')
-st.metric('Weighted brilliance factor B',f'{a["test_data"]["B"]:.2%}')
-st.caption('See Brilliance by test for movement counts and coefficient totals.')
+st.metric(f'Weighted brilliance factor B for {a["test"]}',f'{a["test_data"]["B"]:.2%}')
+st.caption('See Brilliance page for movement counts and coefficient totals.')
 
-st.markdown('#### A. Probability of winning')
-st.write('**Compare gait 6 vs. gait 7 and gait 6 vs. gait 8:** the horse with lower gait quality receives *d* additional marks of horse-level '
-         'training relative to its opponent. **Read the y-axis:** the probability '
-         'that the lower-gait horse achieves a strictly higher total test score, averaging over pairs '
-         'of horses *conditional on that gap*. A crossing at 50% indicates approximate parity in winning chances; '
-         'a crossing at 90% indicates a substantial advantage. Dashed vertical guides mark 0.5 and 1.0 mark training advantages. Ties are reported separately.')
+st.markdown('#### A. Probability of winning: How much can training improve a horse's performance over their perceived gait quality relative to higher gait quality horses?')
+st.write('**Compare the expected performance of 6-movers vs. 7- and 8-movers as relative training quality of the 6-mover improves:** The horse with lower gait quality (g=6) receives *d* additional marks for '
+         'overall training relative to horses with 7 or 8 quality gaits (x-axis: relative training quality of 6-mover increases left-to-right). '
+         'The y-axis shows the probability that the lower-gait horse achieves a **strictly higher total movement score**, averaging over pairs '
+         'of horses *conditional on the gap $d$*. A crossing at 50% indicates approximate parity in winning chances; '
+         'a crossing at 90% indicates a substantial advantage. Dashed vertical guides mark 0.5 and 1.0 mark a half-point, resp. whole point training compensation of the 6-mover in *every movement* of the test. Ties are reported separately.')
 st.image(a['images']['win_probabilities.png'],width='stretch')
 st.caption('Filled dots mark 50% winning probability; open circles mark 90%. '
-           'The four white diamonds mark strict-win probabilities at exactly 0.5 and 1.0 training marks. '
-           'The table on the right of the chart shows their probabilities; crossing labels give training advantages.')
+           'Crossing labels give corresponding training compensation marks in every movement required for the 6-mover. '
+           'The four white diamonds mark strict-win probabilities at exactly 0.5 and 1.0 training mark compensation by the 6-mover. '
+           'The table on the right of the chart shows their probabilities.')
 st.write('**Win probabilities at fixed training advantages**')
 fixed_table=a['fixed_points'].copy()
 fixed_table['Comparison']=fixed_table.apply(
@@ -204,17 +206,19 @@ with st.expander('Exact win thresholds and ties'):
     st.dataframe(a['fixed_points'].round(7),hide_index=True,width='stretch')
     st.dataframe(a['wins'].round(5),hide_index=True,width='stretch')
 
-st.markdown('#### B. Horse training required to score 60%, 63% or 70%')
-st.write('For each gait score, the lines show the horse-level training value needed to have either '
+st.markdown('#### B. Horse training adjustment required to score 60%, 63% or 70%')
+st.write('For each gait score (x-axis), the lines show the horse-level training value (y-axis) needed to have either '
          'a 50% chance (solid) or a 90% chance (dashed) of scoring **at least** the specified percentage. '
-         'These condition on the horse’s training value; they do **not** integrate over the population distribution.')
+         'These condition on an individual horse’s training adjustment value; they do **not** integrate over the population distribution. '
+         'Negative values indicate that below-average training detrimental to gait quality can be incurred while still achieving performance bounds.')
 st.image(a['images']['training_thresholds.png'],width='stretch')
 with st.expander('Numerical training thresholds'):
     st.dataframe(a['thresholds'].round(5),hide_index=True,width='stretch')
 
-st.markdown('#### C. Population score distributions')
-st.write('The curves show the calculated probability at each attainable test score. '
-         'No KDE or smoothing bandwidth is used; higher-accuracy integration eliminates the previous numerical jaggedness.')
+st.markdown('#### C. Population total movement score distributions')
+st.write('The curves show the calculated probability at each attainable test score for each gait quality $g$. '
+         More overlap means horses with different gait qualities are more comparably evaluated under model assumptions of equal training distributions and rider impacts. '
+         Less overlap means individual horses in different gait-dependent distributions are perceived less comparably under this model.')
 st.image(a['images']['population_distributions.png'],width='stretch')
 
 
@@ -223,4 +227,4 @@ st.download_button('Download numerical results, plots, and parameters (ZIP)',
                    mime='application/zip',type='primary',width='stretch')
 st.caption(f'Model {VERSION} · Exact numerical integration/convolution · '
            'Movement brilliance classifications are modeling assumptions · '
-           'No collectives, penalties, judge panels, or freestyle scores')
+           'No collectives, penalties, judge panels, or freestyle scores used')
