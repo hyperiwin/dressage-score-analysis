@@ -14,16 +14,26 @@ st.latex(r'\mathrm{Gait,\; rider,\; and\; individual\; training\; model:}\; A_{h
 st.latex(r'\mathrm{Movement\; variability\; model:}\; Z_{hj}=A_{hj}+t_{hj}+\varepsilon_{hj}')
 st.latex(r'\mathrm{Movement\; score\; calculation:}\; M_{hj}=\tfrac12\operatorname{round}\!\left(2\,\operatorname{clip}(Z_{hj},0,10)\right)')
 st.latex(r'\mathrm{Total\; weighted\; movement\; percentage:}\; P_h=\frac{10}{W}\sum_j w_j M_{hj},\qquad W=\sum_j w_j')
-st.write('A horse has a gait-quality value **g**, one horse training effect **tₕ**, and '
-         'a score for each numbered test movement **j**. Each movement has a coefficient '
-         '**wⱼ** and brilliance indicator **cⱼ ∈ {0,1}**. The awarded half-mark is **Mₕⱼ**; '
-         '**Pₕ** is the total percentage from numbered movements only.')
+# st.write('A horse has a gait-quality value **g**, one horse training effect **tₕ**, and '
+#          'a score for each numbered test movement **j**. Each movement has a coefficient '
+#          '**wⱼ** and brilliance indicator **cⱼ ∈ {0,1}**. The awarded half-mark is **Mₕⱼ**; '
+#          '**Pₕ** is the total percentage from numbered movements only.')
 
-st.subheader('2 · What each parameter means')
 items=[
 ('z₀','6.00','Common mark baseline before rider, training and gait effects','Changing z₀ moves every movement baseline and also the reference used by the gait term.'),
+('g_h','6.00','Horse gait quality','Analysis page evaluates g=6, 7, 8'),
 ('λ','0.62','Gait-quality contribution on brilliance-sensitive movements','An extra gait point contributes λ pre-rounding marks when cⱼ = 1. No such contribution when cⱼ = 0.'),
-('r','−0.14','Common rider contribution (marks)','r may be negative; no extra adjustment a is used.'),
+('r','−0.14','Common rider contribution (marks)','r may be negative to create detrimental effects.'),
+('c_j','1','Brilliance indicator','Values are 0 or 1, but emprically almost always 1 in tests.'),
+('t_h','0','Individual training quality',' '),
+('t_hj','0','Movement training quality conditioned on individual training quality',' '),
+('\varepsilon_hj','0','Noise term.',' '),
+('w_j','1','Movement coefficient',' '),
+]
+st.dataframe(pd.DataFrame(items,columns=['Symbol','Expected/Default','Interpretation','Effect']),hide_index=True,width='stretch')
+
+st.subheader('2 · Distributional Model Parameter definitions')
+items=[
 ('x','2.50','Training support bound (marks)','Horse training tₕ lies within ±x, and the combined horse/movement training adjustment also stays in ±x.'),
 ('σₕ','0.36','SD of horse-level training across the population','Changes population distributions and win comparisons averaged over pairs at a fixed training gap d; not fixed-tₕ thresholds.'),
 ('σₘ','0.25','Nominal SD setting of movement residual variation','Determines the Beta concentration; truncation changes the realized conditional variance.'),
@@ -32,6 +42,7 @@ items=[
 ('B','Depends on test','Coefficient-weighted fraction of brilliance-sensitive movements','Fixed for each test by the saved classification; displayed on the Brilliance by test page.'),
 ]
 st.dataframe(pd.DataFrame(items,columns=['Symbol','Default','Interpretation','Effect']),hide_index=True,width='stretch')
+
 
 st.subheader('3 · Horse-level training distribution')
 st.latex(r'U_h\sim\operatorname{Beta}(\kappa_h/2,\kappa_h/2),\qquad t_h=2xU_h-x')
