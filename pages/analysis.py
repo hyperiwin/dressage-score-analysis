@@ -186,7 +186,7 @@ st.subheader(f'2 · Results — {a["test"]}')
 st.metric(f'Weighted brilliance factor B for {a["test"]}',f'{a["test_data"]["B"]:.2%}')
 st.caption('See Brilliance page for movement counts and coefficient totals.')
 
-st.markdown('#### A. Probability of winning: How much can training improve a horse's performance over their perceived gait quality relative to higher gait quality horses?')
+st.markdown('#### A. Probability of winning: How much can training improve per horse performance over their perceived gait quality relative to higher gait quality horses?')
 st.write('Compare the expected performance of 6-movers vs. 7- and 8-movers as relative training quality of the 6-mover '
          'improves: The horse with lower gait quality (g=6) receives *d* additional marks for overall training relative '
          'to horses with 7 or 8 quality gaits (x-axis: relative training quality of 6-mover increases left-to-right). '
