@@ -84,8 +84,12 @@ def downloadable_zip(result: dict) -> bytes:
 
 st.title('Model-based Dressage Score Analysis')
 st.write('Explore the relative impact of gait quality, training, and rider influence can affect dressage scores '
-         'under a **hierarchical model** for training distributions with separate population-level (horse) and individual (movement) variation. '
-         '**AI Use Disclaimer**: Streamlit interface, modeling, numerical integration, and plotting code co-developed with ChatGPT. Model definition and parameter selection primarily performed by the author with verification tests and tuning facilitated by ChatGPT. This model and interface are a work in progress and are continuing to be evaluated by the author for correctness and relevance (26-Dec-26).')
+         'under a **hierarchical model** for training distributions with separate population-level (horse) and '
+         'individual (movement) variation.\n\n'
+         '**AI Use Disclaimer**: Streamlit interface, modeling, numerical integration, and plotting code co-developed '
+         'with ChatGPT. Model definition and parameter selection primarily performed by the author with verification '
+         'tests and tuning facilitated by ChatGPT. This model and interface are a work in progress and are continuing '
+         'to be evaluated by the author for correctness and relevance (26-Dec-26).')
 st.caption('Research analysis · Numbered movements only · Not a prediction of official results')
 
 st.subheader('1 · Choose a test and assumptions')
