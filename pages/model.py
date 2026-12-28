@@ -80,7 +80,7 @@ st.write('Judging error is independent of the horse training and movement residu
 
 st.subheader('6 · Expected Movement Percentage for Individual Horse with Specified t_h')
 st.latex(r'\mathrm{Provisional\; weighted\; movement\; percentage:}\; P_h^*=\frac{10}{W}\sum_j w_j Z_{hj},\qquad W=\sum_j w_j')
-st.latex(r'\mathrm{Once\; the\; horse's\; training\; is\; specified,\; A_{hj}\; is\; constant:}\; P_h^*=10(z_0+r+t_h)+10B\lambda(g_h-z_0)+\bar{\eta}_h')
+st.latex(r'\mathrm{Once\; the\; individual\; training\; is\; specified,\; A_{hj}\; is\; constant:}\; P_h^*=10(z_0+r+t_h)+10B\lambda(g_h-z_0)+\bar{\eta}_h')
 st.latex(r'\mathrm{Bias\; due\; to\; movement\; training\; and\; judging\; variability\; aligning\; with\; larger\;coefficients:}\; \bar{\eta}_h=\frac{10}{W}\sum_j w_j({t}_{hj}+{\varepsilon}_{hj})')
 st.latex(r'\mathrm{Comparing\; populations\; with\; fixed\; gait\; and\; training\; quality:}\; E[\Delta P_h^*]=10(\Delta t_h+B\lambda\Delta g_h)')
 st.write('The comparison shows aggregate "gait inflation" of severity λ for a test with brilliance factor B requires a '
