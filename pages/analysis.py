@@ -83,9 +83,13 @@ def downloadable_zip(result: dict) -> bytes:
 
 
 st.title('Model-based Dressage Score Analysis')
-st.write('Explore the relative impact of gait quality, training, and rider influence can affect dressage scores '
-         'under a **hierarchical model** for training distributions with separate population-level (horse) and '
-         'individual (movement) variation.\n\n'
+st.write('**Objective**: Explore the relative impact of gait quality, training, and rider influence on dressage scores '
+         'under a hypothetical model for training distributions with separate population-level (horse) and '
+         'individual (movement) variations. The model treats rider skill and influence and a common "preparedness" baseline '
+         'as **shared parameters** across horses, specifies discrete gait quality scores (6, 7, or 8), and treats training '
+         'as the only random variable(s) in the model, other than a small noise term. This provides an "all else equal" heuristic '
+         'enabling direct comparison of scoring distribution outcomes across gait classes as a function of training. See the model '
+         ' page for more details. \n\n'
          '**AI Use Disclaimer**: Streamlit interface, modeling, numerical integration, and plotting code co-developed '
          'with ChatGPT. Model definition and parameter selection primarily performed by the author with verification '
          'tests and tuning facilitated by ChatGPT. This model and interface are a work in progress and are continuing '
@@ -95,12 +99,14 @@ st.caption('Research analysis · Numbered movements only · Not a prediction of 
 st.subheader('1 · Choose a test and assumptions')
 st.markdown('''Select a dressage test and adjust the assumptions on parameter values below. All values are measured in **marks** unless noted otherwise. "Marks" are fractional points from 0 to 10 used in scoring individual movements in dressage tests. Marks are not limited to half-points. Scores in the model will automatically be rounded to half-points for analysis.
 
-- **Common baseline (z₀):** Reference score before the contributions from gait, rider, and training. Constant across all horses once selected. Must be in [0,10]. Default: 6
-- **Gait sensitivity (λ):** Fractional contribution of relative gait score g-z₀ added to brilliance-sensitive movements before rounding. Constant across all horses once selected --- represents "gait inflation" in scoring. Must be in [0,1]. Default 0.62
-- **Rider contribution (r):** Additive adjustment to the expected mark attributable to rider skill in the test. Constant across all horses once selected. Should be in [-1,1]. Default: -0.14
-- **Maximum absolute training (x):** Bound on the impact a horse's training and its combined movement training adjustment can have on the base score. Constant across all horses once selected, but impacts random variables in training distribution models. Since gait scores g=6,7,8 are evaluated, this is most useful when x<4. Default: 2.5
+- **Common baseline (z₀):** Represents the gait score received by all horses in "non-brilliance" movements (reinback, turn on the haunches, walk pirouette, free walk). Contributions from gait quality, rider, and training modify this score. Constant across all horses once selected. Must be in [0,10] (as in movement scores). Default: 6, indicating a horse with correct rhythm and regularity in gaits.
+- **Gait sensitivity (λ):** Fractional contribution of relative gait score g-z₀ added to brilliance movements before rounding to half-marks. Constant across all horses once selected. This factor represents the degree of "gait inflation" present in scoring. Must be in [0,1]. Default 0.62, meaning for every 1 point difference in gait score, the horse receives 0.62 added to every movement (more than a half-point increase).
+- **Rider contribution (r):** Represents the influence of the rider on each movement, attributed to skill and effectiveness, added to the base score. Constant across all horses once selected. Should be in [-1,1] to limit the effect of the rider to a deviation from the scaled gait score no more than 1 point up or down. Default: -0.14, meaning a slight decrease in movement score attributed to the rider. 
+- **Maximum absolute training (x):** Represents the maximum number of points up or down that training quality influences the score. Applies to the combined individual training quality and movement-specific adjustment. Constant across all horses once selected, but impacts random variables in training distribution models. Since gait scores g=6,7,8 are evaluated, this is most useful when x<4. Default: 2.5, meaning training changes the movement score no more than 2.5 points up or down.
 
-For the equations and distribution assumptions, see **Model & parameters** in the left navigation.
+**Example**: For the default values of the above parameters, before drawing for training, the score of a brilliance movement for a horse with 7 gaits is z₀+λ(g-z₀)+r = 6+0.62-0.14=6.48, which rounds to 6.5. For a horse with 6 gaits, the score is 5.86, which rounds to 6. A training adjustment of 0.28 is required to push the 7-gait horse's score to a 7. A training adjustment of 0.4 is required to push the 6-gait horse's score to 6.5.
+
+**Model**: For the equations and distribution assumptions, see **Model & parameters** in the left navigation.
 ''')
 
 all_tests=list(tests())
@@ -111,7 +117,7 @@ with st.form('run_hierarchical'):
     c1,c2=st.columns(2)
     with c1:
         z0=st.number_input('Common baseline z₀ (marks)',min_value=0.,max_value=10.,value=6.,step=.1,
-                           help='Reference mark before any gait sensitivity, rider or training contribution.')
+                           help='Base movement score for all horses attributed to fundamentals of correct gaits, valued in [0,10].')
         r=st.number_input('Rider contribution r (marks)',min_value=-3.,max_value=3.,value=-.14,step=.02,
                           help='Uniform additive adjustment applied to every movement; can be negative.')
     with c2:
