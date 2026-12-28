@@ -3,9 +3,18 @@ import pandas as pd
 import streamlit as st
 
 st.title('Hierarchical model & parameter definitions')
-st.write('This is the model used by the Analysis page. The distinction between a persistent '
-         '**individual training effect** (horse-level random variable t_h for "training quality") and independent **movement execution effects** (horse-conditional movement-level random variable t_hj) '
-         'is essential: movement scores from the same horse are independent conditional on the individual training quality, but marginally dependent through this shared variable. '
+st.write('This page describes the model used in the analytics pages. \n\n'
+         '**Assumptions**: Judges use the per-movement scoring heuristic score = gait quality (Q) + basics adjustment (B) + essence adjustment (E) + modifiers adjustment (M), '
+         'where Q accounts for fundamental correctness of the gaits in non-brilliance movements (reinback, turn on haunches, walk pirouette, free walk), and '
+         'additional gait qualities described in the movement criteria otherwise. We assume Q is scored first as a general impression and makes up the bulk of the score in the [0,10] range.'
+         'The adjustments B, E, and M may be positive or negative, and as a heuristic, generally do not aggregate to an adjustment of more than 3-4 points up or down. '
+         'We assume B is primarily influenced by training, and E and M are primarily influenced by rider skill and effectiveness. While B, E, and M may each be influenced '
+         'nonlinearly by training quality and rider skill and effectiveness, we do not model these nonlinearities and instead model the **perceived impact on B, E, and M** '
+         'as linear adjustments.  '
+         '\n\n '
+         '**Notes**: The training model is hierarchical and makes a distinction between a persistent '
+         '**individual training effect** (horse-level random variable t_h for "training quality") added to every movement and independent **movement execution effects** (horse-conditional movement-level random variable t_hj). '
+         'The distinction is essential in any future applications attempting to make inferences about model values from observed scores: movement scores from the same horse are independent conditional on the individual training quality, but marginally dependent through this shared variable. '
          'In practice, this means that among horses with equivalent gaits and riders, a horse with higher score for one movement is more likely to receive a high score for another movement. '
          'The "movement execution effect" t_hj provides the independent random variability due to maturity of the training of the particular movement relative to others in the test.')
 
