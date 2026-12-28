@@ -123,7 +123,7 @@ with st.form('run_hierarchical'):
     with c2:
         lam=st.number_input('Gait sensitivity λ (scale factor in range [0,1])',min_value=0.,max_value=2.,value=.62,step=.02,
                             help='Weighting on pre-rounding marks for gait quality vs. common baseline in brilliance movements.')
-        x=st.number_input('Maximum absolute training x adjustment (marks in range [-4,4])',min_value=.5,max_value=5.,value=2.5,step=.25,
+        x=st.number_input('Max abs. training x adjustment (marks in range [-4,4])',min_value=.5,max_value=5.,value=2.5,step=.25,
                           help='Bounds random variables drawn for individual horse training and conditional movement training score contributions.')
     
     with st.expander('Advanced parameters', expanded=False):
