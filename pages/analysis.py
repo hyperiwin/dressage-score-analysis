@@ -82,7 +82,7 @@ def downloadable_zip(result: dict) -> bytes:
     return bio.getvalue()
 
 
-st.title('Model-based Dressage Score Analysis')
+st.title('Model-based Per-Test Dressage Score Analysis')
 st.write('**Objective**: Explore the relative impact of gait quality, training, and rider influence on dressage scores '
          'under a hypothetical model for training distributions with separate population-level (horse) and '
          'individual (movement) variations. The model treats rider skill and influence and a common "preparedness" baseline '
@@ -244,53 +244,53 @@ def compute_all_test_thresholds(params: ModelParameters):
     return calculate_thresholds(params)
 
 
-st.markdown('#### C. Training required across all dressage tests')
-st.write(
-    'For each test, compare the horse-level training required '
-    'for gait scores 6, 7, and 8 to achieve a **90% probability** '
-    'of scoring at least 60% or 63%. Tests are ordered by '
-    'increasing level, beginning with Training Level Test 1.'
-)
+# st.markdown('#### C. Training required across all dressage tests')
+# st.write(
+#     'For each test, compare the horse-level training required '
+#     'for gait scores 6, 7, and 8 to achieve a **90% probability** '
+#     'of scoring at least 60% or 63%. Tests are ordered by '
+#     'increasing level, beginning with Training Level Test 1.'
+# )
 
-# Use the parameters saved by the most recent Run analysis.
-# This includes any user-specified advanced parameters.
-params_all_tests = ModelParameters(**a['settings'])
+# # Use the parameters saved by the most recent Run analysis.
+# # This includes any user-specified advanced parameters.
+# params_all_tests = ModelParameters(**a['settings'])
 
-with st.spinner('Calculating training thresholds for all tests…'):
-    all_test_thresholds = compute_all_test_thresholds(params_all_tests)
+# with st.spinner('Calculating training thresholds for all tests…'):
+#     all_test_thresholds = compute_all_test_thresholds(params_all_tests)
 
-for target in (60, 63):
-    st.markdown(f'##### Training needed to reach {target}%')
+# for target in (60, 63):
+#     st.markdown(f'##### Training needed to reach {target}%')
 
-    plot_bytes = plot_thresholds_across_tests(
-        all_test_thresholds, target
-    )
-    st.image(plot_bytes, width='stretch')
+#     plot_bytes = plot_thresholds_across_tests(
+#         all_test_thresholds, target
+#     )
+#     st.image(plot_bytes, width='stretch')
 
-    st.download_button(
-        f'Download {target}% plot (PNG)',
-        data=plot_bytes,
-        file_name=f'training_by_test_{target}pct.png',
-        mime='image/png',
-        key=f'analysis_all_tests_{target}'
-    )
+#     st.download_button(
+#         f'Download {target}% plot (PNG)',
+#         data=plot_bytes,
+#         file_name=f'training_by_test_{target}pct.png',
+#         mime='image/png',
+#         key=f'analysis_all_tests_{target}'
+#     )
 
-with st.expander('View training requirements for all tests'):
-    st.dataframe(
-        all_test_thresholds,
-        hide_index=True,
-        width='stretch'
-    )
+# with st.expander('View training requirements for all tests'):
+#     st.dataframe(
+#         all_test_thresholds,
+#         hide_index=True,
+#         width='stretch'
+#     )
 
-    st.download_button(
-        'Download all-test training requirements (CSV)',
-        data=all_test_thresholds.to_csv(index=False),
-        file_name='training_by_test.csv',
-        mime='text/csv'
-    )
+#     st.download_button(
+#         'Download all-test training requirements (CSV)',
+#         data=all_test_thresholds.to_csv(index=False),
+#         file_name='training_by_test.csv',
+#         mime='text/csv'
+#     )
 
 
-st.markdown('#### D. Population total movement score distributions: How much do gait scores separate performance?')
+st.markdown('#### C. Population total movement score distributions: How much do gait scores separate performance?')
 st.write('The curves show the calculated probability at each attainable test score for each gait quality *g*. '
          'More overlap means horses with different gait qualities are more comparably evaluated under model assumptions '
          'of equal training distributions and rider impacts. Less overlap means individual horses in different '
