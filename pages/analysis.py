@@ -116,14 +116,14 @@ with st.form('run_hierarchical'):
                       help='Movement coefficients and brilliance classifications come from the saved test definitions.')
     c1,c2=st.columns(2)
     with c1:
-        z0=st.number_input('Common baseline z₀ (marks)',min_value=0.,max_value=10.,value=6.,step=.1,
+        z0=st.number_input('Common baseline z₀ (marks in range [0,10])',min_value=0.,max_value=10.,value=6.,step=.1,
                            help='Base movement score for all horses attributed to fundamentals of correct gaits, valued in [0,10].')
-        r=st.number_input('Rider contribution r (marks)',min_value=-3.,max_value=3.,value=-.14,step=.02,
-                          help='Uniform additive adjustment applied to every movement; can be negative.')
+        r=st.number_input('Rider contribution r (marks in range [-1,1])',min_value=-3.,max_value=3.,value=-.14,step=.02,
+                          help='Uniform additive adjustment applied to every movement attributed to rider skill and effectiveness.')
     with c2:
-        lam=st.number_input('Gait sensitivity λ',min_value=0.,max_value=2.,value=.62,step=.02,
-                            help='Weighting on pre-rounding marks for gait quality vs. common baseline on brilliance-sensitive movements.')
-        x=st.number_input('Maximum absolute training x (marks)',min_value=.5,max_value=5.,value=2.5,step=.25,
+        lam=st.number_input('Gait sensitivity λ (scale factor in range [0,1])',min_value=0.,max_value=2.,value=.62,step=.02,
+                            help='Weighting on pre-rounding marks for gait quality vs. common baseline in brilliance movements.')
+        x=st.number_input('Maximum absolute training x adjustment (marks in range [-4,4])',min_value=.5,max_value=5.,value=2.5,step=.25,
                           help='Bounds random variables drawn for individual horse training and conditional movement training score contributions.')
     
     with st.expander('Advanced parameters', expanded=False):
@@ -132,7 +132,7 @@ with st.form('run_hierarchical'):
 
         with c3:
             sigma_h = st.number_input(
-                'Horse training SD σₕ (marks)',
+                'Horse training SD σₕ (marks in range [0.01,1])',
                 min_value=0.01, max_value=2.0,
                 value=0.36, step=0.01,
                 help='Standard deviation of horse-level training across the population. '
@@ -140,7 +140,7 @@ with st.form('run_hierarchical'):
             )
 
             sigma_m = st.number_input(
-                'Movement residual SD σₘ (marks)',
+                'Movement training residual SD σₘ (marks in range [0.01,0.5])',
                 min_value=0.01, max_value=2.0,
                 value=0.25, step=0.01,
                 help='Beta residual concentration; truncation can change '
@@ -149,14 +149,14 @@ with st.form('run_hierarchical'):
 
         with c4:
             sigma_e = st.number_input(
-                'Judging error SD σₑ (marks)',
+                'Judging variability SD σₑ (marks in range [0.005,0.25])',
                 min_value=0.005, max_value=0.30,
                 value=0.05, step=0.005, format='%.3f',
-                help='SD of independent, bounded judging error before rounding.'
+                help='SD of independent, bounded judging variability before rounding.'
             )
 
             d_max = st.slider(
-                'Maximum training advantage shown (marks)',
+                'Maximum training advantage shown in results (marks in range [1,2])',
                 min_value=1.0, max_value=2.0,
                 value=1.5, step=0.1,
                 help='Upper bound of training advantage d on the win-comparison x-axis.'
